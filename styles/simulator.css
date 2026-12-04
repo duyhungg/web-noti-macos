@@ -1,0 +1,867 @@
+/* Interactive MacBook Dynamic Island Live Simulator */
+.simulator-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.simulator-hint {
+  font-size: 0.84rem;
+  color: #93c5fd;
+  margin: 0 0 16px;
+}
+
+.macbook-frame {
+  position: relative;
+  border-radius: 26px;
+  padding: 12px;
+  background: linear-gradient(160deg, #272b36, #11131a 55%, #1d202b);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.6) inset;
+}
+
+.macbook-screen {
+  position: relative;
+  height: 455px;
+  border-radius: 17px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 78%, rgba(59, 130, 246, 0.42), transparent 48%),
+    radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.36), transparent 46%),
+    radial-gradient(circle at 52% 92%, rgba(16, 185, 129, 0.25), transparent 45%),
+    linear-gradient(145deg, #0b1024 0%, #120d26 52%, #08121f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+/* Authentic macOS Menu Bar */
+.macos-menubar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 12, 20, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  z-index: 5;
+}
+
+.menubar-left,
+.menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menubar-item-dim {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Dynamic Island Anchor & Physical Camera Cutout */
+.island-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.island-stage.mode-floating {
+  top: 9px;
+}
+
+/* Physical camera lens dot anchored at top-center (always stays fixed in notch mode) */
+.hardware-camera-cutout {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 176px;
+  height: 34px;
+  background: #000000;
+  border-bottom-left-radius: 13px;
+  border-bottom-right-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.island-stage.mode-floating .hardware-camera-cutout {
+  opacity: 0;
+}
+
+.camera-lens {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3c6b, #080b14 68%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* The Morphing Obsidian Pill */
+.island-pill {
+  position: relative;
+  pointer-events: auto;
+  background: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  transition:
+    width 0.42s var(--spring-morph),
+    height 0.42s var(--spring-morph),
+    border-radius 0.36s var(--spring-morph),
+    box-shadow 0.3s ease;
+  border: 0.75px solid rgba(255, 255, 255, 0.12);
+  border-top: none;
+}
+
+.island-stage.mode-floating .island-pill {
+  border-top: 0.75px solid rgba(255, 255, 255, 0.16);
+}
+
+/* States Geometry */
+.island-pill[data-phase="idle"] {
+  width: 176px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.island-stage.mode-floating .island-pill[data-phase="idle"] {
+  width: 150px;
+  height: 30px;
+  border-radius: 999px;
+}
+
+.island-pill[data-phase="compact"] {
+  width: 318px;
+  height: 36px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  cursor: pointer;
+}
+
+.island-stage.mode-floating .island-pill[data-phase="compact"] {
+  border-radius: 999px;
+}
+
+.island-pill[data-phase="hud-inline"] {
+  width: 416px;
+  height: 40px;
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+}
+
+.island-stage.mode-floating .island-pill[data-phase="hud-inline"] {
+  width: 340px;
+  border-radius: 999px;
+}
+
+.island-pill[data-phase="hud-banner"] {
+  width: 376px;
+  height: 92px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+
+.island-stage.mode-floating .island-pill[data-phase="hud-banner"] {
+  height: 58px;
+  border-radius: 22px;
+}
+
+.island-pill[data-phase="drag-target"] {
+  width: 456px;
+  height: 178px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 18px 48px rgba(59, 130, 246, 0.34);
+}
+
+.island-pill[data-phase="expanded"] {
+  width: 526px;
+  height: 256px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.island-stage.mode-floating .island-pill[data-phase="expanded"] {
+  height: 224px;
+  border-radius: 28px;
+}
+
+/* Ambient Album Glow inside Pill */
+.island-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease, background 0.5s ease;
+}
+
+.island-pill[data-phase="expanded"] .island-ambient-glow.visible {
+  opacity: 1;
+}
+
+.island-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+/* Compact Split Wings */
+.compact-wings {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+}
+
+.wing-left,
+.wing-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mini-art {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* Animated Equalizer Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 15px;
+}
+
+.eq-bars span {
+  width: 2.6px;
+  border-radius: 2px;
+  background: var(--eq-color, #60a5fa);
+  height: 4px;
+  transition: height 0.2s ease;
+}
+
+.eq-bars.playing span:nth-child(1) { animation: eqBounce 0.85s ease-in-out infinite; }
+.eq-bars.playing span:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite; }
+.eq-bars.playing span:nth-child(3) { animation: eqBounce 0.92s ease-in-out 0.28s infinite; }
+.eq-bars.playing span:nth-child(4) { animation: eqBounce 0.72s ease-in-out 0.08s infinite; }
+
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+/* Inline HUD (Volume / Battery) */
+.hud-inline {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hud-wing {
+  width: 98px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hud-wing-right {
+  justify-content: flex-end;
+}
+
+.hud-meter-track {
+  width: 88px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.hud-meter-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #ffffff;
+  transition: width 0.25s ease;
+}
+
+/* Below-Notch HUD Banner (AirPods / Toast) */
+.hud-banner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.notch-spacer {
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.island-stage.mode-floating .notch-spacer {
+  height: 0;
+}
+
+.hud-banner-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.hud-badge-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.hud-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-banner-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-banner-sub {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Expanded Deck (Notch-Safe 2-Row Header) */
+.exp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.exp-flank-bar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+
+.island-stage.mode-floating .exp-flank-bar {
+  display: none;
+}
+
+.exp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 2.5px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.exp-icon-btn {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.exp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.exp-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.island-stage.mode-floating .exp-tab-bar {
+  padding-top: 10px;
+}
+
+.exp-tab-btn {
+  flex: 1;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 5px 8px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+}
+
+.exp-tab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.exp-body {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Expanded Widgets inside Simulator */
+.sim-media-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 11px;
+}
+
+.sim-artwork {
+  width: 62px;
+  height: 62px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--spring-snappy);
+}
+
+.sim-artwork.paused {
+  transform: scale(0.92);
+}
+
+.sim-media-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-track-title {
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sim-track-artist {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 4px;
+}
+
+.sim-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.sim-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-scrubber {
+  flex: 1;
+  accent-color: var(--eq-color, #60a5fa);
+  height: 4px;
+  cursor: pointer;
+}
+
+.sim-media-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.sim-ctrl-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.sim-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sim-ctrl-btn-play {
+  font-size: 20px;
+}
+
+/* Timer Widget */
+.sim-timer-layout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.sim-timer-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.sim-timer-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.sim-timer-time {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-timer-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.sim-pill-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 6px 11px;
+  border-radius: 99px;
+  transition: background 0.16s ease;
+}
+
+.sim-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sim-pill-btn-accent {
+  background: #f59e0b;
+  color: #000;
+}
+
+.sim-pill-btn-accent:hover {
+  background: #fbbf24;
+}
+
+/* Calendar Dual Pane */
+.sim-cal-layout {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 12px;
+  height: 100%;
+}
+
+.sim-cal-datecard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sim-cal-solar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sim-cal-day {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sim-cal-lunar {
+  padding-top: 7px;
+}
+
+.sim-cal-events {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+}
+
+.sim-event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Shelf Widget */
+.sim-shelf-grid {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.sim-shelf-card {
+  width: 92px;
+  flex-shrink: 0;
+  padding: 9px 7px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+/* Camera Mirror Simulator */
+.sim-mirror-box {
+  position: relative;
+  flex: 1;
+  border-radius: 13px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(147, 197, 253, 0.28), transparent 44%),
+    radial-gradient(circle at 30% 80%, rgba(139, 92, 246, 0.28), transparent 50%),
+    linear-gradient(155deg, #161d31, #0c101d);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.sim-mirror-box.recording {
+  border-color: rgba(239, 68, 68, 0.85);
+}
+
+.sim-mirror-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sim-mirror-flash.active {
+  opacity: 0.78;
+}
+
+/* Drag Target Overlay inside Pill */
+.sim-drag-overlay {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sim-drag-zones {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px 14px;
+}
+
+.sim-drag-zone {
+  flex: 1;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(96, 165, 250, 0.75);
+  background: rgba(59, 130, 246, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Draggable File & Simulated Desktop Elements */
+.desktop-workspace {
+  position: absolute;
+  inset: 44px 18px 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.draggable-file-card {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(15, 20, 34, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: grab;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.draggable-file-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.65);
+}
+
+.draggable-file-card:active {
+  cursor: grabbing;
+}
+
+.mode-switch-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: rgba(10, 12, 20, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mode-switch-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 5px 11px;
+  border-radius: 99px;
+  transition: all 0.18s ease;
+}
+
+.mode-switch-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* Quick Demo Triggers Below MacBook */
+.sim-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sim-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: all 0.18s ease;
+}
+
+.sim-trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .macbook-screen {
+    height: 410px;
+  }
+  .island-pill[data-phase="expanded"] {
+    width: calc(100vw - 56px);
+    max-width: 460px;
+  }
+  .island-pill[data-phase="hud-inline"],
+  .island-pill[data-phase="hud-banner"],
+  .island-pill[data-phase="drag-target"] {
+    width: calc(100vw - 64px);
+    max-width: 380px;
+  }
+  .sim-cal-layout {
+    grid-template-columns: 1fr;
+  }
+  .sim-cal-events {
+    display: none;
+  }
+}

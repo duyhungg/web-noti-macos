@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070911"/>
+      <stop offset="50%" stop-color="#05060b"/>
+      <stop offset="100%" stop-color="#0c0a18"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="50%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <rect width="1200" height="630" fill="url(#aurora1)"/>
+  <!-- Dynamic Island Pill -->
+  <rect x="340" y="135" width="520" height="84" rx="42" fill="#000000" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <circle cx="394" cy="177" r="18" fill="#34d399"/>
+  <rect x="430" y="164" width="120" height="10" rx="5" fill="rgba(255,255,255,0.85)"/>
+  <rect x="430" y="182" width="76" height="8" rx="4" fill="rgba(255,255,255,0.42)"/>
+  <rect x="762" y="166" width="7" height="22" rx="3.5" fill="#60a5fa"/>
+  <rect x="776" y="156" width="7" height="42" rx="3.5" fill="#818cf8"/>
+  <rect x="790" y="162" width="7" height="30" rx="3.5" fill="#a78bfa"/>
+  <rect x="804" y="158" width="7" height="38" rx="3.5" fill="#60a5fa"/>
+  <!-- Title & Tagline -->
+  <text x="600" y="330" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="72" font-weight="800" letter-spacing="-2">DynamicNoti</text>
+  <text x="600" y="395" text-anchor="middle" fill="#a1a9bd" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="30" font-weight="500">iPhone's Dynamic Island, Reimagined Natively for macOS</text>
+  <!-- Badges -->
+  <rect x="275" y="455" width="650" height="54" rx="27" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <text x="600" y="490" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="21" font-weight="600">Swift 6 Native  •  2.3 MB  •  120Hz ProMotion  •  Apple Silicon</text>
+</svg>
