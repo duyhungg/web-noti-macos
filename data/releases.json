@@ -1,0 +1,38 @@
+[
+  {
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "name": "DynamicNoti 1.0.0 — Initial Native Release",
+    "channel": "stable",
+    "releaseDate": "2026-12-05",
+    "minMacOS": "14.0+",
+    "arch": "arm64",
+    "fileName": "DynamicNoti-1.0.0-macOS.zip",
+    "fileSizeBytes": 2336491,
+    "sha256": "84f1a4df373d4eb6dde4440f52007cf6d4c3da6c0a537088e4e0773ca0d72a4f",
+    "downloadUrl": "https://github.com/your-username/dynamic-noti/releases/download/v1.0.0/DynamicNoti-1.0.0-macOS.zip",
+    "releasePageUrl": "https://github.com/your-username/dynamic-noti/releases/tag/v1.0.0",
+    "isLatest": true,
+    "summary": {
+      "vi": "Phiên bản chính thức đầu tiên 100% Native Swift 6: 8 tab tiện ích ngay trên tai thỏ MacBook, HUD 16 vạch chuẩn Apple, Lịch Âm Việt Nam, Live Synced Lyrics, Clipboard History, Quick Notes, Camera Mirror & System Monitor.",
+      "en": "First official 100% Native Swift 6 release: 8 notch utility tabs, Apple-style 16-segment HUDs, Vietnamese Lunar Calendar, Live Synced Lyrics, Clipboard History, Quick Notes, Camera Mirror & System Monitor."
+    },
+    "changelog": {
+      "added": [
+        "8 tab tiện ích trên Dynamic Island: Media (kèm Live Synced Lyrics), Timer (Pomodoro/Countdown/Stopwatch), File Shelf + AirDrop, Clipboard History, Quick Notes, Calendar (Âm lịch Việt Nam UTC+7, Event Countdowns, World Clock), Camera Mirror (chụp JPEG & quay video .mov có đèn REC), System Monitor (CPU/RAM/Network, Keep Awake, Quiet Focus).",
+        "Hệ thống HUD phần cứng chuẩn macOS: Âm lượng & Độ sáng 16 vạch giống Apple, Pin đồng bộ Menu Bar, AirPods L/R/Case, Caps Lock & Bộ gõ VN/EN, chấm cam Microphone.",
+        "Auto-Watcher thông minh: tự động đưa ảnh chụp màn hình và tiến trình tải từ ~/Downloads lên khay Shelf.",
+        "Hỗ trợ URL Scheme API (dynamicnoti://) và phím tắt toàn cục Option + Space."
+      ],
+      "improved": [
+        "Tối ưu vùng click-through: khi thu gọn tai thỏ không chắn thao tác click vào cửa sổ phía dưới.",
+        "Tính toán Notch Geometry chính xác cho MacBook Air 13\"/15\", MacBook Pro 14\"/16\" và chế độ Floating Pill cho màn hình ngoài.",
+        "Tự động ẩn thông minh khi xem video hoặc chơi game Fullscreen."
+      ],
+      "fixed": [
+        "Đồng bộ chính xác phần trăm pin hiển thị giữa DynamicNoti và macOS Menu Bar.",
+        "Sửa lỗi quyền truy cập Camera/Calendar và tối ưu khởi chạy lại phiên AVCaptureSession mượt mà."
+      ]
+    }
+  }
+]

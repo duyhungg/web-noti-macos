@@ -1,0 +1,330 @@
+import type { Locale } from "@/types/release";
+
+export interface FeatureCopy {
+  tag: string;
+  title: string;
+  desc: string;
+}
+
+export interface Dictionary {
+  nav: {
+    features: string;
+    releases: string;
+    install: string;
+    download: string;
+  };
+  hero: {
+    badge: string;
+    titleLine1: string;
+    titleLine2: string;
+    subtitle: string;
+    downloadLatest: string;
+    allVersions: string;
+    metaPrefix: string;
+    metaArch: string;
+    simulatorHint: string;
+  };
+  simulator: {
+    hudTriggers: string;
+    volDown: string;
+    volUp: string;
+    brightness: string;
+    battery: string;
+    airpods: string;
+    inputVn: string;
+    expand: string;
+    collapse: string;
+    lyricsOn: string;
+    lunarTitle: string;
+    countdownLabel: string;
+    daysLeft: string;
+    keepAwake: string;
+    quietFocus: string;
+    recLive: string;
+  };
+  features: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: readonly FeatureCopy[];
+  };
+  install: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    step1Title: string;
+    step1Desc: string;
+    step2Title: string;
+    step2Desc: string;
+    copy: string;
+    copied: string;
+  };
+  releases: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    sourceGithub: string;
+    sourceManifest: string;
+    latestBadge: string;
+    stable: string;
+    beta: string;
+    allChannels: string;
+    searchPlaceholder: string;
+    quickPickLabel: string;
+    downloadBtn: string;
+    sizeLabel: string;
+    macosLabel: string;
+    archLabel: string;
+    downloadsLabel: string;
+    shaLabel: string;
+    added: string;
+    improved: string;
+    fixed: string;
+    noResults: string;
+    backHome: string;
+  };
+  footer: {
+    tagline: string;
+    releasesLink: string;
+    apiLink: string;
+  };
+}
+
+export const dictionary: Record<Locale, Dictionary> = {
+  vi: {
+    nav: {
+      features: "Tính năng",
+      releases: "Phiên bản",
+      install: "Cài đặt",
+      download: "Tải xuống",
+    },
+    hero: {
+      badge: "100% Native Swift 6 · Không tốn RAM",
+      titleLine1: "Biến Tai Thỏ MacBook thành",
+      titleLine2: "Dynamic Island đích thực.",
+      subtitle:
+        "Điều khiển nhạc & lời bài hát đồng bộ, HUD âm lượng 16 vạch chuẩn Apple, Lịch Âm Việt Nam, Clipboard, Ghi chú nhanh, Khay File AirDrop, Camera Mirror và System Monitor — tất cả gọn gàng ngay trên Notch.",
+      downloadLatest: "Tải bản mới nhất",
+      allVersions: "Chọn phiên bản khác",
+      metaPrefix: "macOS",
+      metaArch: "Apple Silicon",
+      simulatorHint: "Di chuột hoặc bấm vào tai thỏ bên dưới để trải nghiệm trực tiếp",
+    },
+    simulator: {
+      hudTriggers: "Thử HUD phần cứng:",
+      volDown: "Âm lượng -",
+      volUp: "Âm lượng +",
+      brightness: "Độ sáng",
+      battery: "Pin 98%",
+      airpods: "AirPods Pro",
+      inputVn: "Bộ gõ VN",
+      expand: "Mở rộng Island",
+      collapse: "Thu gọn",
+      lyricsOn: "Lời bài hát đang chạy",
+      lunarTitle: "Âm Lịch Việt Nam",
+      countdownLabel: "Đếm ngược Tết Nguyên Đán",
+      daysLeft: "ngày nữa",
+      keepAwake: "Giữ màn hình sáng",
+      quietFocus: "Chế độ Tập trung",
+      recLive: "Đang quay .mov",
+    },
+    features: {
+      eyebrow: "Tất cả trong một · Nhóm 1, 2 & 3",
+      title: "Nhỏ gọn trên Notch. Mạnh mẽ mọi tác vụ.",
+      subtitle:
+        "Thiết kế thuần AppKit & SwiftUI cho độ mượt 120Hz ProMotion, click-through thông minh không chắn cửa sổ làm việc.",
+      items: [
+        {
+          tag: "Media & Lyrics",
+          title: "Nhạc & Lời bài hát đồng bộ",
+          desc: "Tự động bắt nhạc từ Apple Music, Spotify, YouTube & YT Music trên mọi trình duyệt. Hiển thị Live Synced Lyrics, tua bài trực tiếp và đổi thiết bị phát âm thanh 1-click.",
+        },
+        {
+          tag: "Hardware HUDs",
+          title: "HUD 16 vạch chuẩn Apple",
+          desc: "Âm lượng & độ sáng chia 16 vạch sắc nét, phần trăm pin đồng bộ chuẩn macOS Menu Bar, xem pin từng tai AirPods (L/R/Case), báo Caps Lock và chuyển bộ gõ VN ↔ EN.",
+        },
+        {
+          tag: "Productivity",
+          title: "Clipboard, Notes & File Shelf",
+          desc: "Lưu lịch sử sao chép (tự động loại trừ Password Manager), ghi chú nhanh tự lưu, khay kéo-thả file AirDrop 1-click, tự bắt Screenshot và tiến trình ~/Downloads.",
+        },
+        {
+          tag: "Lịch Việt",
+          title: "Âm Lịch UTC+7 & Đếm Ngược",
+          desc: "Xem ngày Âm lịch, Can Chi, ngày lễ Việt Nam, lịch họp sắp tới với nút Join 1-click, đếm ngược sự kiện quan trọng và đồng hồ thế giới (World Clock).",
+        },
+        {
+          tag: "Camera Mirror",
+          title: "Gương Webcam & Quay Video",
+          desc: "Soi nhanh trước khi vào họp, chụp ảnh JPEG hoặc quay video H.264 (.mov) có âm thanh với đèn báo REC trực tiếp trên tai thỏ. Chỉ bật camera khi bạn mở tab.",
+        },
+        {
+          tag: "System & CLI",
+          title: "System Monitor & URL API",
+          desc: "Theo dõi CPU, RAM, tốc độ mạng theo thời gian thực (ghim tốc độ mạng lên notch), bật Keep Awake / Quiet Focus và tích hợp script qua dynamicnoti://.",
+        },
+      ],
+    },
+    install: {
+      eyebrow: "Cài đặt trong 10 giây",
+      title: "Hướng dẫn mở app lần đầu trên macOS",
+      subtitle:
+        "Vì DynamicNoti được phát hành độc lập (Ad-hoc signed), macOS Gatekeeper có thể hỏi xác nhận ở lần mở đầu tiên.",
+      step1Title: "1. Giải nén & kéo vào Applications",
+      step1Desc: "Mở file DynamicNoti-x.y.z-macOS.zip và kéo DynamicNoti.app vào thư mục Applications.",
+      step2Title: "2. Gỡ cờ Quarantine (nếu macOS chặn mở)",
+      step2Desc: "Mở Terminal, dán lệnh bên dưới rồi mở lại DynamicNoti:",
+      copy: "Sao chép",
+      copied: "Đã chép!",
+    },
+    releases: {
+      eyebrow: "Kho Lưu Trữ Phiên Bản",
+      title: "Danh sách phiên bản DynamicNoti",
+      subtitle:
+        "Luôn cập nhật bản mới nhất hoặc tùy chọn tải lại bất kỳ phiên bản cũ nào phù hợp với macOS của bạn.",
+      sourceGithub: "Đồng bộ tự động từ GitHub Releases",
+      sourceManifest: "Nguồn danh sách phiên bản nội bộ (Manifest)",
+      latestBadge: "Mới nhất",
+      stable: "Ổn định (Stable)",
+      beta: "Thử nghiệm (Beta)",
+      allChannels: "Tất cả kênh",
+      searchPlaceholder: "Tìm phiên bản hoặc tính năng (vd: 1.0.0, lyrics, pin)...",
+      quickPickLabel: "Chọn nhanh phiên bản:",
+      downloadBtn: "Tải phiên bản này",
+      sizeLabel: "Dung lượng",
+      macosLabel: "Yêu cầu",
+      archLabel: "Kiến trúc",
+      downloadsLabel: "Lượt tải",
+      shaLabel: "Kiểm tra toàn vẹn SHA-256",
+      added: "Tính năng mới",
+      improved: "Cải tiến",
+      fixed: "Sửa lỗi",
+      noResults: "Không tìm thấy phiên bản nào khớp với bộ lọc hiện tại.",
+      backHome: "← Quay lại trang chủ",
+    },
+    footer: {
+      tagline: "Native macOS Dynamic Island · Viết bằng Swift 6.",
+      releasesLink: "Kho phiên bản",
+      apiLink: "Releases JSON API",
+    },
+  },
+  en: {
+    nav: {
+      features: "Features",
+      releases: "Releases",
+      install: "Install",
+      download: "Download",
+    },
+    hero: {
+      badge: "100% Native Swift 6 · Ultra-lightweight",
+      titleLine1: "Turn your MacBook Notch into",
+      titleLine2: "a true Dynamic Island.",
+      subtitle:
+        "Music controls with Live Synced Lyrics, Apple-style 16-segment HUDs, Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf, Camera Mirror & System Monitor — all living natively in your notch.",
+      downloadLatest: "Download Latest",
+      allVersions: "Browse All Versions",
+      metaPrefix: "macOS",
+      metaArch: "Apple Silicon",
+      simulatorHint: "Hover or click the interactive notch below to try it live",
+    },
+    simulator: {
+      hudTriggers: "Trigger Hardware HUD:",
+      volDown: "Vol -",
+      volUp: "Vol +",
+      brightness: "Brightness",
+      battery: "Battery 98%",
+      airpods: "AirPods Pro",
+      inputVn: "Input VN",
+      expand: "Expand Island",
+      collapse: "Collapse",
+      lyricsOn: "Live Synced Lyrics",
+      lunarTitle: "Vietnamese Lunar Calendar",
+      countdownLabel: "Lunar New Year Countdown",
+      daysLeft: "days left",
+      keepAwake: "Keep Awake",
+      quietFocus: "Quiet Focus",
+      recLive: "Recording .mov",
+    },
+    features: {
+      eyebrow: "All-in-One · Groups 1, 2 & 3",
+      title: "Minimal in your Notch. Powerful everywhere.",
+      subtitle:
+        "Built purely with AppKit & SwiftUI for 120Hz ProMotion smoothness and smart click-through that never blocks windows underneath.",
+      items: [
+        {
+          tag: "Media & Lyrics",
+          title: "Media & Live Synced Lyrics",
+          desc: "Supports Apple Music, Spotify, YouTube & YT Music across major browsers. Includes real-time synced lyrics, interactive scrubber, and 1-click audio output switching.",
+        },
+        {
+          tag: "Hardware HUDs",
+          title: "Apple-Style 16-Segment HUDs",
+          desc: "Crisp 16-segment Volume & Brightness bars, Menu Bar-synced Battery %, AirPods L/R/Case breakdown, Caps Lock & VN/EN input indicator, and active Mic dot.",
+        },
+        {
+          tag: "Productivity",
+          title: "Clipboard, Notes & File Shelf",
+          desc: "Searchable Clipboard History (excludes password managers), auto-saved Quick Notes, drag-and-drop AirDrop File Shelf, plus automatic Screenshot & ~/Downloads watchers.",
+        },
+        {
+          tag: "Calendar",
+          title: "Lunar Calendar & Countdowns",
+          desc: "Solar + Vietnamese Lunar Calendar (UTC+7 Can Chi & holidays), upcoming EventKit meetings with 1-click Join, Event Countdowns, and World Clock.",
+        },
+        {
+          tag: "Camera Mirror",
+          title: "Webcam Mirror & Video REC",
+          desc: "Quick pre-meeting mirror, JPEG photo capture, and H.264 (.mov) video recording with mic audio and a live notch REC indicator. Camera activates strictly on demand.",
+        },
+        {
+          tag: "System & CLI",
+          title: "System Monitor & URL API",
+          desc: "Real-time CPU, RAM, and Network monitor (with optional notch speed pin), Keep Awake, Quiet Focus, and automation via dynamicnoti:// URL scheme.",
+        },
+      ],
+    },
+    install: {
+      eyebrow: "10-Second Setup",
+      title: "First-launch guide on macOS",
+      subtitle:
+        "Because DynamicNoti is independently distributed (ad-hoc signed), macOS Gatekeeper may ask for confirmation on first launch.",
+      step1Title: "1. Unzip & drag to Applications",
+      step1Desc: "Extract DynamicNoti-x.y.z-macOS.zip and move DynamicNoti.app into your Applications folder.",
+      step2Title: "2. Clear Quarantine flag (if Gatekeeper prompts)",
+      step2Desc: "Run this single command in Terminal, then open DynamicNoti:",
+      copy: "Copy",
+      copied: "Copied!",
+    },
+    releases: {
+      eyebrow: "Version Archive",
+      title: "DynamicNoti Releases",
+      subtitle:
+        "Grab the latest stable build or pick any previous version that matches your macOS environment.",
+      sourceGithub: "Auto-synced from GitHub Releases",
+      sourceManifest: "Served from local release manifest",
+      latestBadge: "Latest",
+      stable: "Stable",
+      beta: "Beta",
+      allChannels: "All Channels",
+      searchPlaceholder: "Search version or changelog (e.g. 1.0.0, lyrics, battery)...",
+      quickPickLabel: "Quick jump to version:",
+      downloadBtn: "Download this version",
+      sizeLabel: "Size",
+      macosLabel: "Requires",
+      archLabel: "Architecture",
+      downloadsLabel: "Downloads",
+      shaLabel: "SHA-256 Checksum",
+      added: "Added",
+      improved: "Improved",
+      fixed: "Fixed",
+      noResults: "No releases match your current filter.",
+      backHome: "← Back to Home",
+    },
+    footer: {
+      tagline: "Native macOS Dynamic Island · Built with Swift 6.",
+      releasesLink: "All Releases",
+      apiLink: "Releases JSON API",
+    },
+  },
+};
