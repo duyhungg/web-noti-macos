@@ -8,23 +8,25 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#040508] py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-zinc-400 sm:flex-row sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <span className="font-semibold text-white">DynamicNoti</span>
-          <span className="text-zinc-600">·</span>
+    <footer className="border-t border-white/[0.08] bg-black py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#8e8e93] sm:flex-row sm:items-center sm:px-6">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="font-semibold tracking-[-0.01em] text-[#f5f5f7]">
+            DynamicNoti
+          </span>
+          <span className="text-zinc-700">/</span>
           <span>{t.footer.tagline}</span>
         </div>
 
-        <div className="flex items-center gap-5 text-xs">
-          <Link href="/releases" className="transition hover:text-white">
+        <div className="flex items-center gap-6 font-mono text-[11px]">
+          <Link href="/releases" className="transition-colors hover:text-[#f5f5f7]">
             {t.footer.releasesLink}
           </Link>
           <a
             href="/api/releases"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition hover:text-white"
+            className="transition-colors hover:text-[#f5f5f7]"
           >
             {t.footer.apiLink}
           </a>

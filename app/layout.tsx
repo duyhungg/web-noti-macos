@@ -50,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#05060a] text-[#f4f6fb] selection:bg-sky-500/30 selection:text-sky-200">
+      <body className="min-h-screen bg-black text-[#f5f5f7] selection:bg-white/20 selection:text-white">
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>
