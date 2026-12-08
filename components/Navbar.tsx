@@ -25,7 +25,7 @@ export function Navbar({ latestRelease }: NavbarProps) {
             <span className="h-1 w-2.5 rounded-full bg-white/40 transition-colors group-hover:bg-white/75" />
           </span>
           <span className="text-sm font-semibold tracking-[-0.02em] text-[#f5f5f7]">
-            DynamicNoti
+            Notch Space
           </span>
         </Link>
 

@@ -10,41 +10,84 @@ import {
   Check,
   Copy,
   Download,
+  Fan,
   HardDrive,
+  Pin,
   Radio,
+  ShieldCheck,
   Terminal,
+  Thermometer,
   Volume2,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { IslandSimulator } from "@/components/IslandSimulator";
 import { useLocale } from "@/components/LocaleProvider";
 import { Navbar } from "@/components/Navbar";
-import { formatBytes } from "@/lib/releases";
+import { formatBytes, formatReleaseDate } from "@/lib/releases";
 import type { ReleasesPayload } from "@/types/release";
 
-const GATEKEEPER_CMD = "xattr -cr /Applications/DynamicNoti.app";
+const GATEKEEPER_CMD = 'xattr -cr "/Applications/Notch Space.app"';
+
+type FanMode = "auto" | "full" | "constant" | "curve";
 
 export function HomeClient({ payload }: { payload: ReleasesPayload }) {
   const { t, locale } = useLocale();
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [demoSegments, setDemoSegments] = useState(12);
   const [activeSchemeIdx, setActiveSchemeIdx] = useState(0);
+  const [fanMode, setFanMode] = useState<FanMode>("curve");
+  const [constantRpm, setConstantRpm] = useState(3600);
+  const [heavyLoad, setHeavyLoad] = useState(false);
+  const [pinThermal, setPinThermal] = useState(true);
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const fanRotorRef = useRef<SVGSVGElement>(null);
+  const fanTweenRef = useRef<gsap.core.Tween | null>(null);
   const latest = payload.latestStable;
+
+  const targetRpm =
+    fanMode === "full"
+      ? 5800
+      : fanMode === "constant"
+        ? constantRpm
+        : fanMode === "curve"
+          ? heavyLoad
+            ? 5100
+            : 2900
+          : heavyLoad
+            ? 3900
+            : 2100;
+
+  const simulatedCpuTemp =
+    fanMode === "full"
+      ? heavyLoad
+        ? 76
+        : 45
+      : fanMode === "constant"
+        ? Math.round((heavyLoad ? 88 : 56) - ((constantRpm - 1800) / 4000) * (heavyLoad ? 11 : 9))
+        : fanMode === "curve"
+          ? heavyLoad
+            ? 79
+            : 51
+          : heavyLoad
+            ? 88
+            : 54;
+
+  const simulatedGpuTemp = simulatedCpuTemp - 4;
+  const isOverheat = simulatedCpuTemp >= 85;
 
   const urlSchemes = [
     {
       label: locale === "vi" ? "Mở nhanh Island" : "Toggle Island",
-      cmd: "open 'dynamicnoti://toggle'",
+      cmd: "open 'notchspace://toggle'",
     },
     {
       label: locale === "vi" ? "Bắt đầu Pomodoro 25p" : "Start 25m Pomodoro",
-      cmd: "open 'dynamicnoti://timer?minutes=25'",
+      cmd: "open 'notchspace://timer?minutes=25'",
     },
     {
       label: locale === "vi" ? "Bật Keep Awake" : "Enable Keep Awake",
-      cmd: "open 'dynamicnoti://awake?state=on'",
+      cmd: "open 'notchspace://awake?state=on'",
     },
   ];
 
@@ -210,11 +253,36 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         yoyo: true,
         ease: "sine.inOut",
       });
+
+      // 6. Continuous GSAP fan rotor spin in Chapter 04
+      if (fanRotorRef.current) {
+        fanTweenRef.current = gsap.to(fanRotorRef.current, {
+          rotation: 360,
+          duration: 1.2,
+          repeat: -1,
+          ease: "none",
+          transformOrigin: "50% 50%",
+        });
+      }
     }, rootRef);
 
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    return () => {
+      fanTweenRef.current = null;
+      ctx.revert();
+    };
   }, []);
+
+  // Dynamically scale GSAP fan rotor speed to match active RPM
+  useEffect(() => {
+    if (!fanTweenRef.current) return;
+    const speedScale = Math.max(0.45, targetRpm / 2200);
+    gsap.to(fanTweenRef.current, {
+      timeScale: speedScale,
+      duration: 0.5,
+      ease: "power2.out",
+    });
+  }, [targetRpm]);
 
   return (
     <div ref={rootRef} className="relative min-h-screen bg-black text-[#f5f5f7]">
@@ -486,7 +554,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                       <div className="mt-3 space-y-2">
                         {[
                           { name: "Screenshot 20.41.png", size: "1.4 MB" },
-                          { name: "DynamicNoti-1.0.0.zip", size: "2.3 MB" },
+                          { name: "NotchSpace-1.0.0.zip", size: "2.3 MB" },
                         ].map((file) => (
                           <div
                             key={file.name}
@@ -513,11 +581,11 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     </div>
                     <div className="mt-2.5 grid gap-1.5 font-mono text-[11px] text-zinc-300">
                       <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#0c0c0f] px-3 py-1.5">
-                        <span className="truncate">xattr -cr /Applications/DynamicNoti.app</span>
+                        <span className="truncate">xattr -cr &quot;/Applications/Notch Space.app&quot;</span>
                         <span className="text-zinc-600">⌘1</span>
                       </div>
                       <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#0c0c0f] px-3 py-1.5">
-                        <span className="truncate">shasum -a 256 DynamicNoti-1.0.0-macOS.zip</span>
+                        <span className="truncate">shasum -a 256 NotchSpace-1.0.0-macOS.zip</span>
                         <span className="text-zinc-600">⌘2</span>
                       </div>
                     </div>
@@ -606,7 +674,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                   </li>
                   <li className="flex items-center justify-between">
                     <span>Automation</span>
-                    <span className="text-[#f5f5f7]">dynamicnoti://</span>
+                    <span className="text-[#f5f5f7]">notchspace://</span>
                   </li>
                 </ul>
               </div>
@@ -672,6 +740,373 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
               </div>
             </div>
           </div>
+
+          {/* CHAPTER 04: Thermal Telemetry & AppleSMC Fan Control (M1–M4) */}
+          <div
+            id="fan-control"
+            data-chapter
+            className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+          >
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+              {/* Interactive AppleSMC Fan Console (left on desktop) */}
+              <div data-chapter-visual className="order-2 lg:order-1 lg:col-span-7">
+                <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
+                  {/* Console Header + Pin °C & Load Toggle */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-[11px]">
+                    <span className="text-zinc-500">{t.fanControl.consoleTitle}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setHeavyLoad((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[10px] transition-colors cursor-pointer ${
+                          heavyLoad
+                            ? "border-[#FF9F0A]/40 bg-[#FF9F0A]/15 text-[#FF9F0A]"
+                            : "border-white/[0.1] bg-black text-zinc-400 hover:text-white"
+                        }`}
+                      >
+                        <Thermometer className="h-3 w-3" />
+                        <span>
+                          {t.fanControl.simulateLoad}{" "}
+                          {heavyLoad ? t.fanControl.loadHeavy : t.fanControl.loadIdle}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setPinThermal((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[10px] transition-colors cursor-pointer ${
+                          pinThermal
+                            ? "border-white/30 bg-white/[0.1] text-[#f5f5f7]"
+                            : "border-white/[0.1] bg-black text-zinc-500 hover:text-zinc-300"
+                        }`}
+                      >
+                        <Pin className="h-3 w-3" />
+                        <span>{t.fanControl.pinNotch}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Compact Notch Pin °C Preview Bar */}
+                  {pinThermal && (
+                    <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black px-4 py-2.5">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                        NOTCH WING PREVIEW
+                      </span>
+                      <div className="inline-flex items-center gap-2.5 rounded-b-lg border border-white/[0.14] bg-[#0c0c0f] px-3 py-1 font-mono text-[11px] tabular-nums">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isOverheat ? "bg-[#FF453A]" : "bg-[#30D158]"
+                          }`}
+                        />
+                        <span className={isOverheat ? "text-[#FF453A] font-semibold" : "text-[#f5f5f7]"}>
+                          {simulatedCpuTemp}°C
+                        </span>
+                        <span className="text-zinc-600">·</span>
+                        <span className="text-zinc-300">
+                          {(targetRpm / 1000).toFixed(1)}K RPM
+                        </span>
+                        {isOverheat && (
+                          <span className="rounded bg-[#FF453A]/15 px-1.5 py-0.5 text-[9px] text-[#FF453A]">
+                            {t.fanControl.overheatWarn}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Main Telemetry Row: Rotor + CPU/GPU/RPM Readouts */}
+                  <div className="mt-4 grid gap-3 sm:grid-cols-12">
+                    <div className="flex items-center justify-center rounded-xl border border-white/[0.1] bg-black p-4 sm:col-span-4">
+                      <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/[0.12] bg-[#0b0b0e]">
+                        <svg
+                          ref={fanRotorRef}
+                          viewBox="0 0 64 64"
+                          className="h-16 w-16 text-[#f5f5f7]"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="32"
+                            cy="32"
+                            r="5"
+                            fill="currentColor"
+                            opacity="0.9"
+                          />
+                          {[0, 60, 120, 180, 240, 300].map((deg) => (
+                            <path
+                              key={deg}
+                              d="M32 27 C36 16, 44 12, 42 22 C40 27, 36 29, 32 27 Z"
+                              fill="currentColor"
+                              opacity="0.72"
+                              transform={`rotate(${deg} 32 32)`}
+                            />
+                          ))}
+                        </svg>
+                        <span className="sr-only">Animated fan rotor</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5 sm:col-span-8">
+                      <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black p-4 font-mono">
+                        <span className="text-[10px] text-zinc-500">
+                          {t.fanControl.cpuTempLabel}
+                        </span>
+                        <p
+                          className={`mt-2 text-2xl font-semibold tabular-nums ${
+                            isOverheat ? "text-[#FF453A]" : "text-[#f5f5f7]"
+                          }`}
+                        >
+                          {simulatedCpuTemp}°C
+                        </p>
+                        <span className="mt-1 text-[10px] text-zinc-500">IOHIDEvent</span>
+                      </div>
+
+                      <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black p-4 font-mono">
+                        <span className="text-[10px] text-zinc-500">
+                          {t.fanControl.gpuTempLabel}
+                        </span>
+                        <p className="mt-2 text-2xl font-semibold tabular-nums text-[#f5f5f7]">
+                          {simulatedGpuTemp}°C
+                        </p>
+                        <span className="mt-1 text-[10px] text-zinc-500">AppleSMC</span>
+                      </div>
+
+                      <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black p-4 font-mono">
+                        <span className="text-[10px] text-zinc-500">
+                          {t.fanControl.fanSpeedLabel}
+                        </span>
+                        <p className="mt-2 text-2xl font-semibold tabular-nums text-[#30D158]">
+                          {targetRpm.toLocaleString()}
+                        </p>
+                        <span className="mt-1 text-[10px] text-zinc-500">RPM</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 4 Mode Switcher + Contextual Control */}
+                  <div className="mt-4 rounded-xl border border-white/[0.08] bg-black p-4">
+                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                      {(["auto", "full", "constant", "curve"] as const).map((mode) => {
+                        const active = fanMode === mode;
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            onClick={() => setFanMode(mode)}
+                            className={`inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-2 font-mono text-[11px] transition-colors cursor-pointer ${
+                              active
+                                ? "bg-[#f5f5f7] font-semibold text-black"
+                                : "border border-white/[0.08] text-zinc-400 hover:border-white/20 hover:text-white"
+                            }`}
+                          >
+                            <Fan className="h-3 w-3" />
+                            <span>{t.fanControl.modes[mode].label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className="mt-3 text-xs text-[#8e8e93]">
+                      {t.fanControl.modes[fanMode].note}
+                    </p>
+
+                    {fanMode === "constant" && (
+                      <div className="mt-3 border-t border-white/[0.08] pt-3">
+                        <div className="flex items-center justify-between font-mono text-[11px]">
+                          <span className="text-zinc-400">{t.fanControl.targetRpmLabel}</span>
+                          <span className="tabular-nums text-[#f5f5f7]">
+                            {constantRpm.toLocaleString()} RPM
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={1800}
+                          max={5800}
+                          step={100}
+                          value={constantRpm}
+                          onChange={(e) => setConstantRpm(Number(e.target.value))}
+                          aria-label={t.fanControl.targetRpmLabel}
+                          className="mt-2 w-full accent-white cursor-pointer"
+                        />
+                      </div>
+                    )}
+
+                    {fanMode === "curve" && (
+                      <div className="mt-3 border-t border-white/[0.08] pt-3">
+                        <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                          <span>50°C (1,800 RPM)</span>
+                          <span className="text-zinc-300">
+                            {simulatedCpuTemp}°C → {targetRpm.toLocaleString()} RPM
+                          </span>
+                          <span>80°C (5,800 RPM)</span>
+                        </div>
+                        <svg
+                          viewBox="0 0 320 56"
+                          className="mt-2 h-14 w-full overflow-visible"
+                          aria-hidden="true"
+                        >
+                          <line
+                            x1="8"
+                            y1="48"
+                            x2="312"
+                            y2="48"
+                            stroke="rgba(255,255,255,0.1)"
+                            strokeWidth="1"
+                          />
+                          <path
+                            d="M 8 44 C 110 42, 185 26, 312 8"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.55)"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx={heavyLoad ? 278 : 112}
+                            cy={heavyLoad ? 12 : 38}
+                            r="4.5"
+                            fill={heavyLoad ? "#FF9F0A" : "#30D158"}
+                          />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 3 Hardware Safety Layers Strip */}
+                  <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {[
+                      t.fanControl.safety1,
+                      t.fanControl.safety2,
+                      t.fanControl.safety3,
+                    ].map((layer) => (
+                      <div
+                        key={layer}
+                        className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-black px-3 py-2 font-mono text-[11px] text-zinc-300"
+                      >
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#30D158]" />
+                        <span className="truncate">{layer}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Editorial Copy */}
+              <div className="order-1 space-y-5 lg:order-2 lg:col-span-5">
+                <p
+                  data-chapter-text
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500"
+                >
+                  {t.fanControl.eyebrow}
+                </p>
+                <h2
+                  data-chapter-text
+                  className="text-3xl font-semibold tracking-[-0.035em] text-[#f5f5f7] sm:text-4xl sm:leading-[1.08]"
+                >
+                  {t.fanControl.title}
+                </h2>
+                <p
+                  data-chapter-text
+                  className="text-[15px] leading-relaxed text-[#8e8e93]"
+                >
+                  {t.fanControl.desc}
+                </p>
+                <ul
+                  data-chapter-text
+                  className="space-y-2 border-t border-white/[0.08] pt-5 font-mono text-xs text-zinc-400"
+                >
+                  <li className="flex items-center justify-between">
+                    <span>Hardware Support</span>
+                    <span className="text-[#f5f5f7]">{t.fanControl.specChips}</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>Fan Modes</span>
+                    <span className="text-[#f5f5f7]">{t.fanControl.specModes}</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>Hardware Failsafe</span>
+                    <span className="text-[#30D158]">{t.fanControl.specSafety}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            VERSIONS & DIRECT DOWNLOADS LIST
+        ============================================================ */}
+        <section
+          id="versions"
+          className="border-t border-white/[0.08] bg-[#040405] py-20 sm:py-24"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+                  {t.releases.eyebrow}
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#f5f5f7] sm:text-3xl">
+                  {t.releases.title}
+                </h2>
+              </div>
+              <Link
+                href="/releases"
+                className="inline-flex items-center gap-1 font-mono text-xs text-[#8e8e93] transition-colors hover:text-[#f5f5f7]"
+              >
+                <span>{t.hero.allVersions}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0a0c]">
+              {payload.releases.slice(0, 5).map((rel) => (
+                <div
+                  key={rel.tag}
+                  className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6"
+                >
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-sm font-semibold text-[#f5f5f7]">
+                        {rel.tag}
+                      </span>
+                      {rel.isLatest && (
+                        <span className="rounded-full border border-[#30D158]/30 bg-[#30D158]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#30D158]">
+                          {t.releases.latestBadge}
+                        </span>
+                      )}
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        {formatReleaseDate(rel.releaseDate, locale)} ·{" "}
+                        {formatBytes(rel.fileSizeBytes)} · macOS {rel.minMacOS}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[#8e8e93]">
+                      {rel.summary[locale]}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Link
+                      href={`/releases#release-${rel.version}`}
+                      className="inline-flex items-center rounded-full border border-white/[0.12] px-3 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+                    >
+                      Changelog
+                    </Link>
+                    <a
+                      href={rel.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                        rel.isLatest
+                          ? "bg-[#f5f5f7] text-black hover:bg-white"
+                          : "border border-white/[0.15] bg-white/[0.06] text-[#f5f5f7] hover:bg-white/[0.12]"
+                      }`}
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>{rel.tag}</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* ============================================================
@@ -713,7 +1148,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
                 </div>
                 <span className="font-mono text-[11px] text-zinc-500">
-                  zsh — dynamicnoti-setup
+                  zsh — notchspace-setup
                 </span>
                 <span className="w-12" />
               </div>

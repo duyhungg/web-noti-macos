@@ -32,7 +32,7 @@ const LYRICS_LINES = [
   "Đêm nay nghe tiếng mưa rơi nhẹ trên phím đàn...",
   "Ánh đèn MacBook dịu êm giữa màn đêm yên bình",
   "Từng nhịp sóng âm nhảy múa ngay trên tai thỏ",
-  "DynamicNoti — mượt mà từng khung hình 120Hz",
+  "Notch Space — mượt mà từng khung hình 120Hz",
 ];
 
 export function IslandSimulator() {
@@ -50,7 +50,7 @@ export function IslandSimulator() {
   const [timerSeconds, setTimerSeconds] = useState(25 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [noteText, setNoteText] = useState(
-    "• Build DynamicNoti v1.1.0 (Swift 6)\n• Attach .zip to GitHub Releases\n• Verify 120Hz ProMotion frame pacing"
+    "• Build Notch Space v1.1.0 (Swift 6)\n• Attach .zip to GitHub Releases\n• Verify 120Hz ProMotion frame pacing"
   );
 
   const islandRef = useRef<HTMLDivElement>(null);
@@ -213,7 +213,7 @@ export function IslandSimulator() {
             <div className="flex items-center gap-4">
               <span className="text-[13px] text-white"></span>
               <span className="hidden font-semibold tracking-[-0.01em] text-white sm:inline">
-                DynamicNoti
+                Notch Space
               </span>
               <span className="hidden text-white/45 md:inline">File</span>
               <span className="hidden text-white/45 md:inline">Edit</span>
@@ -478,7 +478,7 @@ export function IslandSimulator() {
                     {activeTab === "clips" && (
                       <div className="space-y-1.5 text-left">
                         {[
-                          "xattr -cr /Applications/DynamicNoti.app",
+                          'xattr -cr "/Applications/Notch Space.app"',
                           "https://noti.topedge.io.vn/releases",
                           "84f1a4df373d4eb6dde4440f52007cf6d4c3da6c",
                         ].map((clip, i) => (
@@ -533,7 +533,7 @@ export function IslandSimulator() {
 
                     {activeTab === "system" && (
                       <div className="space-y-2.5 text-left">
-                        <div className="grid grid-cols-3 gap-2 font-mono text-xs tabular-nums">
+                        <div className="grid grid-cols-4 gap-2 font-mono text-xs tabular-nums">
                           <div className="rounded-lg border border-white/[0.08] bg-[#0d0d10] p-2.5">
                             <span className="text-[10px] text-zinc-500">CPU</span>
                             <p className="mt-0.5 text-sm font-semibold text-white">12.4%</p>
@@ -543,8 +543,14 @@ export function IslandSimulator() {
                             <p className="mt-0.5 text-sm font-semibold text-white">9.2 GB</p>
                           </div>
                           <div className="rounded-lg border border-white/[0.08] bg-[#0d0d10] p-2.5">
+                            <span className="text-[10px] text-zinc-500">TEMP · FAN</span>
+                            <p className="mt-0.5 text-sm font-semibold text-[#30D158]">
+                              54°C <span className="text-[10px] text-zinc-400">2.4K</span>
+                            </p>
+                          </div>
+                          <div className="rounded-lg border border-white/[0.08] bg-[#0d0d10] p-2.5">
                             <span className="text-[10px] text-zinc-500">NET</span>
-                            <p className="mt-0.5 text-sm font-semibold text-[#30D158]">↓ 4.8 MB/s</p>
+                            <p className="mt-0.5 text-sm font-semibold text-[#30D158]">↓ 4.8M</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">

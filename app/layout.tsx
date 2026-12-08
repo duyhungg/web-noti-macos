@@ -15,31 +15,31 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dynamic-noti.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://notch-space.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DynamicNoti — Native Dynamic Island for macOS",
-    template: "%s · DynamicNoti",
+    default: "Notch Space — Native Dynamic Island for macOS",
+    template: "%s · Notch Space",
   },
   description:
-    "100% Native Swift 6 Dynamic Island for macOS: Live Synced Lyrics, Apple-style 16-segment HUDs, Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf, Camera Mirror & System Monitor.",
+    "100% Native Swift 6 Dynamic Island for macOS: Live Synced Lyrics, Apple-style 16-segment HUDs, Thermal & Fan Control (M1–M4), Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf & Camera Mirror.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
     type: "website",
-    title: "DynamicNoti — Native Dynamic Island for macOS",
+    title: "Notch Space — Native Dynamic Island for macOS",
     description:
       "Turn your MacBook Notch into a true Dynamic Island. Download the latest release or browse all versions.",
-    siteName: "DynamicNoti",
+    siteName: "Notch Space",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DynamicNoti — Native Dynamic Island for macOS",
+    title: "Notch Space — Native Dynamic Island for macOS",
     description:
-      "100% Native Swift 6 Dynamic Island for macOS with Live Lyrics, 16-segment HUDs, Lunar Calendar & more.",
+      "100% Native Swift 6 Dynamic Island for macOS with Live Lyrics, 16-segment HUDs, Fan Control & more.",
   },
 };
 

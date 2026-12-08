@@ -1,18 +1,54 @@
 [
   {
+    "version": "1.1.0",
+    "tag": "v1.1.0",
+    "name": "Notch Space 1.1.0 — Thermal & Fan Control (M1–M4)",
+    "channel": "stable",
+    "releaseDate": "2026-12-08",
+    "minMacOS": "14.0+",
+    "arch": "arm64",
+    "fileName": "NotchSpace-1.1.0-macOS.zip",
+    "fileSizeBytes": 2685815,
+    "sha256": "87ba9ac3b49e85abaf92e7bd8391eafa3c09ef34553d48006c258741e73b98f5",
+    "downloadUrl": "https://github.com/your-username/notch-space/releases/download/v1.1.0/NotchSpace-1.1.0-macOS.zip",
+    "releasePageUrl": "https://github.com/your-username/notch-space/releases/tag/v1.1.0",
+    "isLatest": true,
+    "summary": {
+      "vi": "Bổ sung giám sát nhiệt độ CPU/GPU & điều khiển tốc độ quạt AppleSMC cho toàn bộ dòng Mac Apple Silicon (M1, M2, M3, M4) kèm 3 lớp bảo vệ nhiệt an toàn, tinh chỉnh tai thỏ vuông góc 90° không viền trắng và thu gọn 2 cánh khi không hover.",
+      "en": "Adds real-time CPU/GPU thermal monitoring and AppleSMC Fan Control across Apple Silicon (M1, M2, M3, M4) with 3 hardware safety layers, sharp 90° flush notch corners with zero white border, and slimmer compact wings."
+    },
+    "changelog": {
+      "added": [
+        "Giám sát nhiệt độ CPU/GPU thời gian thực (IOHIDEventSystem + AppleSMC) và tốc độ quạt thực tế (RPM) ngay trong tab System.",
+        "Nút Pin °C ghim nhiệt độ CPU & tốc độ quạt trực tiếp lên tai thỏ thu gọn, kèm banner cảnh báo quá nhiệt khi ≥ 85°C.",
+        "Điều khiển tốc độ quạt toàn diện cho Apple Silicon M1, M2, M3 & M4 (Auto, Full Blast, Constant RPM, Sensor Curve 50°–80°C) qua Root Helper LaunchDaemon.",
+        "3 lớp bảo vệ phần cứng bắt buộc: Watchdog 15 giây, Thermal Failsafe tự trả Auto khi ≥ 95°C và tự trả Auto ngay khi thoát app."
+      ],
+      "improved": [
+        "Bo sát cạnh trên màn hình vuông góc 90° liền mạch với viền bezel và bỏ đường viền trắng quanh notch.",
+        "Thu gọn độ rộng 2 cánh tai thỏ khi ở trạng thái thu gọn (không hover) cho cảm giác tối giản hơn.",
+        "Bổ sung quy trình bắt tay mở khóa Ftst tự động cho chip M3/M4 và tự động ẩn điều khiển quạt trên MacBook Air không quạt."
+      ],
+      "fixed": [
+        "Sửa căn chỉnh cấu trúc gói tin AppleSMC chuẩn 80 byte giúp đọc/ghi cảm biến quạt ổn định trên M1–M4.",
+        "Tăng timeout giao tiếp IPC socket lên 5 giây để tránh ngắt kết nối khi mở khóa thermalmonitord lần đầu trên M3/M4."
+      ]
+    }
+  },
+  {
     "version": "1.0.0",
     "tag": "v1.0.0",
-    "name": "DynamicNoti 1.0.0 — Initial Native Release",
+    "name": "Notch Space 1.0.0 — Initial Native Release",
     "channel": "stable",
     "releaseDate": "2026-12-05",
     "minMacOS": "14.0+",
     "arch": "arm64",
-    "fileName": "DynamicNoti-1.0.0-macOS.zip",
+    "fileName": "NotchSpace-1.0.0-macOS.zip",
     "fileSizeBytes": 2336491,
     "sha256": "84f1a4df373d4eb6dde4440f52007cf6d4c3da6c0a537088e4e0773ca0d72a4f",
-    "downloadUrl": "https://github.com/your-username/dynamic-noti/releases/download/v1.0.0/DynamicNoti-1.0.0-macOS.zip",
-    "releasePageUrl": "https://github.com/your-username/dynamic-noti/releases/tag/v1.0.0",
-    "isLatest": true,
+    "downloadUrl": "https://github.com/your-username/notch-space/releases/download/v1.0.0/NotchSpace-1.0.0-macOS.zip",
+    "releasePageUrl": "https://github.com/your-username/notch-space/releases/tag/v1.0.0",
+    "isLatest": false,
     "summary": {
       "vi": "Phiên bản chính thức đầu tiên 100% Native Swift 6: 8 tab tiện ích ngay trên tai thỏ MacBook, HUD 16 vạch chuẩn Apple, Lịch Âm Việt Nam, Live Synced Lyrics, Clipboard History, Quick Notes, Camera Mirror & System Monitor.",
       "en": "First official 100% Native Swift 6 release: 8 notch utility tabs, Apple-style 16-segment HUDs, Vietnamese Lunar Calendar, Live Synced Lyrics, Clipboard History, Quick Notes, Camera Mirror & System Monitor."
@@ -22,7 +58,7 @@
         "8 tab tiện ích trên Dynamic Island: Media (kèm Live Synced Lyrics), Timer (Pomodoro/Countdown/Stopwatch), File Shelf + AirDrop, Clipboard History, Quick Notes, Calendar (Âm lịch Việt Nam UTC+7, Event Countdowns, World Clock), Camera Mirror (chụp JPEG & quay video .mov có đèn REC), System Monitor (CPU/RAM/Network, Keep Awake, Quiet Focus).",
         "Hệ thống HUD phần cứng chuẩn macOS: Âm lượng & Độ sáng 16 vạch giống Apple, Pin đồng bộ Menu Bar, AirPods L/R/Case, Caps Lock & Bộ gõ VN/EN, chấm cam Microphone.",
         "Auto-Watcher thông minh: tự động đưa ảnh chụp màn hình và tiến trình tải từ ~/Downloads lên khay Shelf.",
-        "Hỗ trợ URL Scheme API (dynamicnoti://) và phím tắt toàn cục Option + Space."
+        "Hỗ trợ URL Scheme API (notchspace://) và phím tắt toàn cục Option + Space."
       ],
       "improved": [
         "Tối ưu vùng click-through: khi thu gọn tai thỏ không chắn thao tác click vào cửa sổ phía dưới.",
@@ -30,7 +66,7 @@
         "Tự động ẩn thông minh khi xem video hoặc chơi game Fullscreen."
       ],
       "fixed": [
-        "Đồng bộ chính xác phần trăm pin hiển thị giữa DynamicNoti và macOS Menu Bar.",
+        "Đồng bộ chính xác phần trăm pin hiển thị giữa Notch Space và macOS Menu Bar.",
         "Sửa lỗi quyền truy cập Camera/Calendar và tối ưu khởi chạy lại phiên AVCaptureSession mượt mà."
       ]
     }

@@ -148,6 +148,7 @@ export async function getReleases(): Promise<ReleasesPayload> {
   const repo = process.env.GITHUB_REPO?.trim();
   const isConfiguredRepo =
     Boolean(repo) &&
+    repo !== "your-username/notch-space" &&
     repo !== "your-username/dynamic-noti" &&
     /^[\w.-]+\/[\w.-]+$/.test(repo!);
 
@@ -157,7 +158,7 @@ export async function getReleases(): Promise<ReleasesPayload> {
 
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "dynamic-noti-web/1.0",
+    "User-Agent": "notch-space-web/1.1",
   };
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -193,7 +194,7 @@ export async function getReleases(): Promise<ReleasesPayload> {
       if (isLatest) foundLatestStable = true;
 
       const fileName =
-        asset?.name ?? `DynamicNoti-${normalizeVersion(rel.tag_name)}-macOS.zip`;
+        asset?.name ?? `NotchSpace-${normalizeVersion(rel.tag_name)}-macOS.zip`;
       const rawUrl = asset?.browser_download_url ?? rel.html_url;
       const downloadUrl = isSafeDownloadUrl(rawUrl) ? rawUrl : rel.html_url;
       const summaryText = extractSummary(body, rel.name || rel.tag_name);
@@ -201,7 +202,7 @@ export async function getReleases(): Promise<ReleasesPayload> {
       return {
         version: normalizeVersion(rel.tag_name),
         tag: rel.tag_name,
-        name: rel.name || `DynamicNoti ${rel.tag_name}`,
+        name: rel.name || `Notch Space ${rel.tag_name}`,
         channel,
         releaseDate: (rel.published_at || new Date().toISOString()).slice(0, 10),
         minMacOS: extractMinMacOS(body),
