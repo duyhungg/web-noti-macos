@@ -20,26 +20,26 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://notch-space.vercel.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Notch Space — Native Dynamic Island for macOS",
+    default: "Notch Space — Your Notch. Your Space.",
     template: "%s · Notch Space",
   },
   description:
-    "100% Native Swift 6 Dynamic Island for macOS: Live Synced Lyrics, Apple-style 16-segment HUDs, Thermal & Fan Control (M1–M4), Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf & Camera Mirror.",
+    "Dynamic Island for macOS: Live Synced Lyrics, Apple-style 16-segment HUDs, Thermal & Fan Control for Apple Silicon M-series Macs, Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf & Camera Mirror.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
     type: "website",
-    title: "Notch Space — Native Dynamic Island for macOS",
+    title: "Notch Space — Your Notch. Your Space.",
     description:
       "Turn your MacBook Notch into a true Dynamic Island. Download the latest release or browse all versions.",
     siteName: "Notch Space",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Notch Space — Native Dynamic Island for macOS",
+    title: "Notch Space — Your Notch. Your Space.",
     description:
-      "100% Native Swift 6 Dynamic Island for macOS with Live Lyrics, 16-segment HUDs, Fan Control & more.",
+      "Dynamic Island for macOS with Live Lyrics, 16-segment HUDs, Fan Control for M-series Macs & more.",
   },
 };
 

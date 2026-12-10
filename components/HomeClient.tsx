@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,8 +24,14 @@ import { Footer } from "@/components/Footer";
 import { IslandSimulator } from "@/components/IslandSimulator";
 import { useLocale } from "@/components/LocaleProvider";
 import { Navbar } from "@/components/Navbar";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { formatBytes, formatReleaseDate } from "@/lib/releases";
 import type { ReleasesPayload } from "@/types/release";
+
+const Ambient3DBackground = dynamic(
+  () => import("@/components/Ambient3DBackground").then((m) => m.Ambient3DBackground),
+  { ssr: false }
+);
 
 const GATEKEEPER_CMD = 'xattr -cr "/Applications/Notch Space.app"';
 
@@ -285,8 +292,12 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
   }, [targetRpm]);
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-black text-[#f5f5f7]">
-      <Navbar latestRelease={latest} />
+    <div ref={rootRef} className="relative min-h-screen text-[#f5f5f7]">
+      {/* Full-viewport 3D WebGL Ambient Background Layer */}
+      <Ambient3DBackground />
+
+      <div className="relative z-10">
+        <Navbar latestRelease={latest} />
 
       <main>
         {/* ============================================================
@@ -294,19 +305,19 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         ============================================================ */}
         <section className="border-b border-white/[0.08]">
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
-            {/* Technical Spec Eyebrow */}
+            {/* Compatibility Eyebrow */}
             <div
               data-hero-eyebrow
               className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8e8e93]"
             >
               <span className="inline-flex items-center gap-2 text-[#f5f5f7]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
-                SWIFT 6
+                {locale === "vi" ? "TƯƠNG THÍCH CHIP M" : "APPLE SILICON M-SERIES"}
               </span>
               <span className="text-zinc-700">/</span>
-              <span>APPKIT + SWIFTUI</span>
-              <span className="text-zinc-700">/</span>
               <span>MACOS 14+</span>
+              <span className="text-zinc-700">/</span>
+              <span>{locale === "vi" ? "MƯỢT 120HZ" : "120HZ SMOOTH"}</span>
             </div>
 
             {/* Asymmetric 12-Col Editorial Grid */}
@@ -383,7 +394,9 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
 
             {/* Interactive MacBook Dynamic Island Hardware Stage */}
             <div data-hero-stage className="mt-12 sm:mt-16">
-              <IslandSimulator />
+              <Tilt3DCard maxTilt={2.6} glareOpacity={0.1} className="rounded-2xl">
+                <IslandSimulator />
+              </Tilt3DCard>
             </div>
           </div>
         </section>
@@ -393,7 +406,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         ============================================================ */}
         <section
           data-metrics-strip
-          className="border-b border-white/[0.08] bg-[#050506]"
+          className="border-b border-white/[0.08] bg-[#050506]/65 backdrop-blur-sm"
         >
           <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-white/[0.08] sm:grid-cols-4 sm:divide-y-0">
             {metrics.map((metric) => (
@@ -460,6 +473,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
 
               {/* Interactive Hardware HUD Console */}
               <div data-chapter-visual className="lg:col-span-7">
+                <Tilt3DCard maxTilt={5} glareOpacity={0.14} className="rounded-2xl">
                 <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 font-mono text-[11px] text-zinc-500">
                     <span>HUD_SURFACE // INTERACTIVE</span>
@@ -516,6 +530,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     </div>
                   </div>
                 </div>
+                </Tilt3DCard>
               </div>
             </div>
           </div>
@@ -525,6 +540,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               {/* Visual Artifact (left on desktop for editorial rhythm) */}
               <div data-chapter-visual className="order-2 lg:order-1 lg:col-span-7">
+                <Tilt3DCard maxTilt={5} glareOpacity={0.14} className="rounded-2xl">
                 <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
                   <div className="grid gap-4 sm:grid-cols-2">
                     {/* Vietnamese Lunar Calendar Card */}
@@ -591,6 +607,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     </div>
                   </div>
                 </div>
+                </Tilt3DCard>
               </div>
 
               {/* Editorial Copy */}
@@ -681,6 +698,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
 
               {/* Telemetry + URL Scheme Interactive Deck */}
               <div data-chapter-visual className="lg:col-span-7">
+                <Tilt3DCard maxTilt={5} glareOpacity={0.14} className="rounded-2xl">
                 <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 font-mono text-[11px]">
                     <span className="text-zinc-500">SYSTEM_TELEMETRY</span>
@@ -737,6 +755,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     </div>
                   </div>
                 </div>
+                </Tilt3DCard>
               </div>
             </div>
           </div>
@@ -750,6 +769,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               {/* Interactive AppleSMC Fan Console (left on desktop) */}
               <div data-chapter-visual className="order-2 lg:order-1 lg:col-span-7">
+                <Tilt3DCard maxTilt={5} glareOpacity={0.14} className="rounded-2xl">
                 <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
                   {/* Console Header + Pin °C & Load Toggle */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-[11px]">
@@ -857,7 +877,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                         >
                           {simulatedCpuTemp}°C
                         </p>
-                        <span className="mt-1 text-[10px] text-zinc-500">IOHIDEvent</span>
+                        <span className="mt-1 text-[10px] text-zinc-500">Live</span>
                       </div>
 
                       <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black p-4 font-mono">
@@ -867,7 +887,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                         <p className="mt-2 text-2xl font-semibold tabular-nums text-[#f5f5f7]">
                           {simulatedGpuTemp}°C
                         </p>
-                        <span className="mt-1 text-[10px] text-zinc-500">AppleSMC</span>
+                        <span className="mt-1 text-[10px] text-zinc-500">Live</span>
                       </div>
 
                       <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black p-4 font-mono">
@@ -986,6 +1006,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     ))}
                   </div>
                 </div>
+                </Tilt3DCard>
               </div>
 
               {/* Editorial Copy */}
@@ -1035,7 +1056,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         ============================================================ */}
         <section
           id="versions"
-          className="border-t border-white/[0.08] bg-[#040405] py-20 sm:py-24"
+          className="border-t border-white/[0.08] bg-[#040405]/70 backdrop-blur-sm py-20 sm:py-24"
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -1114,7 +1135,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         ============================================================ */}
         <section
           id="install"
-          className="border-t border-white/[0.08] bg-[#040405] py-20 sm:py-28"
+          className="border-t border-white/[0.08] bg-[#040405]/75 backdrop-blur-sm py-20 sm:py-28"
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -1136,6 +1157,7 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
             </div>
 
             {/* Authentic macOS Terminal Window */}
+            <Tilt3DCard maxTilt={3.5} glareOpacity={0.11} className="rounded-2xl">
             <div
               data-install-window
               className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0a0c] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]"
@@ -1209,11 +1231,13 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                 </div>
               </div>
             </div>
+            </Tilt3DCard>
           </div>
         </section>
       </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }

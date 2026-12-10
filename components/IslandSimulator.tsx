@@ -50,7 +50,7 @@ export function IslandSimulator() {
   const [timerSeconds, setTimerSeconds] = useState(25 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [noteText, setNoteText] = useState(
-    "• Build Notch Space v1.1.0 (Swift 6)\n• Attach .zip to GitHub Releases\n• Verify 120Hz ProMotion frame pacing"
+    "• Cập nhật Notch Space bản mới nhất\n• Kiểm tra lịch họp & ghi chú nhanh\n• Bật quạt mát khi làm việc nặng"
   );
 
   const islandRef = useRef<HTMLDivElement>(null);
@@ -434,7 +434,7 @@ export function IslandSimulator() {
                         <div className="rounded-lg border border-white/[0.08] bg-[#0d0d10] px-3 py-2 text-left">
                           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#8e8e93]">
                             <span>{t.simulator.lyricsOn}</span>
-                            <span className="text-zinc-600">LRCLIB SYNC</span>
+                            <span className="text-zinc-600">LIVE SYNC</span>
                           </div>
                           <p className="mt-1 truncate text-xs font-medium text-[#f5f5f7]">
                             {LYRICS_LINES[lyricIndex]}

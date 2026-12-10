@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { dictionary, type Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types/release";
 
@@ -21,7 +22,18 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 const STORAGE_KEY = "notchspace-locale";
 
+function setMetaContent(selector: string, attrName: "name" | "property", attrValue: string, content: string) {
+  let meta = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.setAttribute(attrName, attrValue);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute("content", content);
+}
+
 export function LocaleProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [locale, setLocaleState] = useState<Locale>("vi");
 
   useEffect(() => {
@@ -34,6 +46,29 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors in restricted browsing contexts
     }
   }, []);
+
+  // Sync <html lang>, document.title, and SEO meta tags whenever locale or route changes
+  useEffect(() => {
+    const seo = dictionary[locale].seo;
+    const isReleases = pathname?.startsWith("/releases");
+    const title = isReleases ? seo.releasesTitle : seo.homeTitle;
+    const description = isReleases ? seo.releasesDescription : seo.homeDescription;
+
+    document.documentElement.lang = locale;
+    document.title = title;
+
+    setMetaContent('meta[name="description"]', "name", "description", description);
+    setMetaContent('meta[property="og:title"]', "property", "og:title", title);
+    setMetaContent('meta[property="og:description"]', "property", "og:description", description);
+    setMetaContent(
+      'meta[property="og:locale"]',
+      "property",
+      "og:locale",
+      locale === "vi" ? "vi_VN" : "en_US"
+    );
+    setMetaContent('meta[name="twitter:title"]', "name", "twitter:title", title);
+    setMetaContent('meta[name="twitter:description"]', "name", "twitter:description", description);
+  }, [locale, pathname]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);

@@ -7,6 +7,12 @@ export interface FeatureCopy {
 }
 
 export interface Dictionary {
+  seo: {
+    homeTitle: string;
+    homeDescription: string;
+    releasesTitle: string;
+    releasesDescription: string;
+  };
   nav: {
     features: string;
     releases: string;
@@ -120,6 +126,14 @@ export interface Dictionary {
 
 export const dictionary: Record<Locale, Dictionary> = {
   vi: {
+    seo: {
+      homeTitle: "Notch Space — Tai thỏ của bạn. Không gian của bạn.",
+      homeDescription:
+        "Biến tai thỏ MacBook thành không gian tiện ích: điều khiển nhạc & lời bài hát, bộ gõ Tiếng Việt Telex không gạch chân, chụp màn hình tự copy, HUD 16 vạch, nhiệt độ & điều khiển quạt cho chip M, lịch Âm Việt Nam và nhiều hơn nữa.",
+      releasesTitle: "Kho Phiên Bản · Notch Space",
+      releasesDescription:
+        "Tải phiên bản Notch Space ổn định mới nhất cho macOS hoặc chọn các phiên bản trước đó kèm kiểm tra toàn vẹn SHA-256.",
+    },
     nav: {
       features: "Tính năng",
       releases: "Phiên bản",
@@ -127,11 +141,11 @@ export const dictionary: Record<Locale, Dictionary> = {
       download: "Tải xuống",
     },
     hero: {
-      badge: "100% Native Swift 6 · Không tốn RAM",
-      titleLine1: "Biến Tai Thỏ MacBook thành",
-      titleLine2: "Dynamic Island đích thực.",
+      badge: "Siêu nhẹ · Tiết kiệm pin & RAM",
+      titleLine1: "Tai thỏ của bạn.",
+      titleLine2: "Không gian của bạn.",
       subtitle:
-        "Điều khiển nhạc & lời bài hát đồng bộ, Bộ gõ Tiếng Việt Telex không gạch chân (⌃Space), Chụp màn hình tự Copy (⌘⇧S / ⌘⇧F), HUD 16 vạch chuẩn Apple, Nhiệt độ CPU/GPU & Điều khiển Quạt (M1–M4), Lịch Âm Việt Nam, Clipboard & File Shelf — tất cả gọn gàng ngay trên Notch.",
+        "Điều khiển nhạc & lời bài hát đồng bộ, Bộ gõ Tiếng Việt Telex không gạch chân (⌃Space), Chụp màn hình tự Copy (⌘⇧S / ⌘⇧F), HUD 16 vạch chuẩn Apple, Nhiệt độ CPU/GPU & Điều khiển Quạt (chip M), Lịch Âm Việt Nam, Clipboard & File Shelf — tất cả gọn gàng ngay trên Notch.",
       downloadLatest: "Tải bản mới nhất",
       allVersions: "Chọn phiên bản khác",
       metaPrefix: "macOS",
@@ -160,7 +174,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       eyebrow: "Tất cả trong một · Nhóm 1, 2 & 3",
       title: "Nhỏ gọn trên Notch. Mạnh mẽ mọi tác vụ.",
       subtitle:
-        "Thiết kế thuần AppKit & SwiftUI cho độ mượt 120Hz ProMotion, click-through thông minh không chắn cửa sổ làm việc.",
+        "Tối ưu riêng cho macOS với độ mượt 120Hz ProMotion, tự động cho phép click xuyên qua khi thu gọn để không chắn cửa sổ làm việc.",
       items: [
         {
           tag: "Media & Lyrics",
@@ -189,19 +203,19 @@ export const dictionary: Record<Locale, Dictionary> = {
         },
         {
           tag: "System & Fan Control",
-          title: "Nhiệt độ, Điều khiển Quạt M1–M4 & CLI",
-          desc: "Theo dõi CPU, RAM, tốc độ mạng, nhiệt độ CPU/GPU & điều khiển tốc độ quạt AppleSMC (Auto / Full Blast / Constant RPM / Sensor Curve) kèm lớp bảo vệ quá nhiệt 95°C, Keep Awake, Quiet Focus và notchspace://.",
+          title: "Nhiệt độ, Điều khiển Quạt chip M & Tiện ích",
+          desc: "Theo dõi CPU, RAM, tốc độ mạng, nhiệt độ CPU/GPU & điều khiển tốc độ quạt (Auto / Full Blast / Constant RPM / Sensor Curve) kèm lớp bảo vệ quá nhiệt 95°C, Keep Awake, Quiet Focus và notchspace://.",
         },
       ],
     },
     fanControl: {
-      eyebrow: "04 / THERMAL & FAN CONTROL (M1–M4)",
-      title: "Kiểm soát nhiệt độ & tốc độ quạt AppleSMC.",
-      desc: "Đọc nhiệt độ CPU/GPU theo thời gian thực qua IOHIDEventSystem & AppleSMC, ghim trực tiếp lên cánh tai thỏ (Pin °C) và điều chỉnh quạt mượt mà cho toàn bộ dòng Mac M1, M2, M3, M4 — kèm tự động bắt tay Ftst trên M3/M4 và 3 lớp bảo vệ phần cứng.",
-      specChips: "Apple Silicon M1–M4",
+      eyebrow: "04 / NHIỆT ĐỘ & ĐIỀU KHIỂN QUẠT",
+      title: "Kiểm soát nhiệt độ & tốc độ quạt chủ động.",
+      desc: "Theo dõi nhiệt độ CPU/GPU theo thời gian thực, ghim trực tiếp lên cánh tai thỏ (Pin °C) và tùy chỉnh tốc độ quạt linh hoạt — tương thích với các dòng Mac chip M và đi kèm 3 lớp bảo vệ quá nhiệt tự động.",
+      specChips: "Các dòng Mac chip M",
       specModes: "Auto · Max · RPM · Curve",
-      specSafety: "Watchdog 15s + 95°C Failsafe",
-      consoleTitle: "APPLESMC // FAN & THERMAL",
+      specSafety: "Tự động bảo vệ ở 95°C",
+      consoleTitle: "FAN & THERMAL CONTROL",
       pinNotch: "Ghim °C lên Notch",
       simulateLoad: "Mức tải CPU:",
       loadIdle: "Nhẹ (54°C)",
@@ -218,7 +232,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       modes: {
         auto: {
           label: "Auto",
-          note: "Để macOS SMC tự điều phối quạt êm ái theo nhiệt độ mặc định.",
+          note: "Để macOS tự điều phối quạt êm ái theo nhiệt độ mặc định của máy.",
         },
         full: {
           label: "Full Blast",
@@ -238,7 +252,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       eyebrow: "Cài đặt trong 10 giây",
       title: "Hướng dẫn mở app lần đầu trên macOS",
       subtitle:
-        "Vì Notch Space được phát hành độc lập (Ad-hoc signed), macOS Gatekeeper có thể hỏi xác nhận ở lần mở đầu tiên.",
+        "Vì Notch Space được phát hành độc lập ngoài App Store, macOS có thể hỏi xác nhận bảo mật ở lần mở đầu tiên.",
       step1Title: "1. Giải nén & kéo vào Applications",
       step1Desc: "Mở file NotchSpace-x.y.z-macOS.zip và kéo Notch Space.app vào thư mục Applications.",
       step2Title: "2. Gỡ cờ Quarantine (nếu macOS chặn mở)",
@@ -272,12 +286,20 @@ export const dictionary: Record<Locale, Dictionary> = {
       backHome: "← Quay lại trang chủ",
     },
     footer: {
-      tagline: "Native macOS Dynamic Island · Viết bằng Swift 6.",
+      tagline: "Tai thỏ của bạn. Không gian của bạn.",
       releasesLink: "Kho phiên bản",
       apiLink: "Releases JSON API",
     },
   },
   en: {
+    seo: {
+      homeTitle: "Notch Space — Your Notch. Your Space.",
+      homeDescription:
+        "Dynamic Island for macOS: Live Synced Lyrics, underline-free Vietnamese Telex IME, instant auto-copy Screenshots, Apple-style 16-segment HUDs, Thermal & Fan Control for Apple Silicon M-series Macs, Lunar Calendar, Clipboard & File Shelf.",
+      releasesTitle: "Releases & Version Archive · Notch Space",
+      releasesDescription:
+        "Download the latest stable version of Notch Space for macOS or choose any previous version from the release archive with SHA-256 verification.",
+    },
     nav: {
       features: "Features",
       releases: "Releases",
@@ -285,11 +307,11 @@ export const dictionary: Record<Locale, Dictionary> = {
       download: "Download",
     },
     hero: {
-      badge: "100% Native Swift 6 · Ultra-lightweight",
-      titleLine1: "Turn your MacBook Notch into",
-      titleLine2: "a true Dynamic Island.",
+      badge: "Ultra-lightweight · Built for macOS",
+      titleLine1: "Your Notch.",
+      titleLine2: "Your Space.",
       subtitle:
-        "Music controls with Live Synced Lyrics, underline-free Vietnamese Telex IME (⌃Space), instant auto-copy Screenshots (⌘⇧S / ⌘⇧F), Apple-style 16-segment HUDs, CPU/GPU Thermal & Fan Control (M1–M4), Lunar Calendar, Clipboard & File Shelf — all natively in your notch.",
+        "Music controls with Live Synced Lyrics, underline-free Vietnamese Telex IME (⌃Space), instant auto-copy Screenshots (⌘⇧S / ⌘⇧F), Apple-style 16-segment HUDs, CPU/GPU Thermal & Fan Control (M-series), Lunar Calendar, Clipboard & File Shelf — all right in your notch.",
       downloadLatest: "Download Latest",
       allVersions: "Browse All Versions",
       metaPrefix: "macOS",
@@ -318,7 +340,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       eyebrow: "All-in-One · Groups 1, 2 & 3",
       title: "Minimal in your Notch. Powerful everywhere.",
       subtitle:
-        "Built purely with AppKit & SwiftUI for 120Hz ProMotion smoothness and smart click-through that never blocks windows underneath.",
+        "Crafted specifically for macOS with 120Hz ProMotion smoothness and smart click-through that never blocks windows underneath.",
       items: [
         {
           tag: "Media & Lyrics",
@@ -338,7 +360,7 @@ export const dictionary: Record<Locale, Dictionary> = {
         {
           tag: "Calendar",
           title: "Lunar Calendar & Countdowns",
-          desc: "Solar + Vietnamese Lunar Calendar (UTC+7 Can Chi & holidays), upcoming EventKit meetings with 1-click Join, Event Countdowns, and World Clock.",
+          desc: "Solar + Vietnamese Lunar Calendar (UTC+7 Can Chi & holidays), upcoming calendar meetings with 1-click Join, Event Countdowns, and World Clock.",
         },
         {
           tag: "Camera Mirror",
@@ -347,19 +369,19 @@ export const dictionary: Record<Locale, Dictionary> = {
         },
         {
           tag: "System & Fan Control",
-          title: "Thermal, M1–M4 Fan Control & CLI",
-          desc: "Real-time CPU, RAM, Network, CPU/GPU temperature & AppleSMC Fan Control (Auto / Full Blast / Constant RPM / Sensor Curve) with 95°C thermal failsafe, Keep Awake, Quiet Focus & notchspace:// API.",
+          title: "Thermal, M-Series Fan Control & Shortcuts",
+          desc: "Real-time CPU, RAM, Network, CPU/GPU temperature & Fan Control (Auto / Full Blast / Constant RPM / Sensor Curve) with 95°C overheat protection, Keep Awake, Quiet Focus & notchspace:// shortcuts.",
         },
       ],
     },
     fanControl: {
-      eyebrow: "04 / THERMAL & FAN CONTROL (M1–M4)",
-      title: "Precision AppleSMC thermal & fan control.",
-      desc: "Monitor live CPU/GPU temperatures via IOHIDEventSystem & AppleSMC, pin °C + RPM directly onto your compact notch wing, and control fan curves across M1, M2, M3 & M4 Macs — complete with automatic M3/M4 Ftst unlock and 3 hardware failsafe layers.",
-      specChips: "Apple Silicon M1–M4",
+      eyebrow: "04 / THERMAL & FAN CONTROL",
+      title: "Precision thermal & fan control.",
+      desc: "Monitor live CPU/GPU temperatures, pin °C + RPM directly onto your compact notch wing, and customize fan speeds — compatible with Apple Silicon M-series Macs and backed by 3 automatic thermal safety layers.",
+      specChips: "Apple Silicon (M-series)",
       specModes: "Auto · Max · RPM · Curve",
-      specSafety: "15s Watchdog + 95°C Failsafe",
-      consoleTitle: "APPLESMC // FAN & THERMAL",
+      specSafety: "Auto safety at 95°C",
+      consoleTitle: "FAN & THERMAL CONTROL",
       pinNotch: "Pin °C to Notch",
       simulateLoad: "CPU Load:",
       loadIdle: "Idle (54°C)",
@@ -376,7 +398,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       modes: {
         auto: {
           label: "Auto",
-          note: "Hands fan curve back to default macOS SMC thermal management.",
+          note: "Hands fan control back to macOS default thermal management.",
         },
         full: {
           label: "Full Blast",
@@ -396,7 +418,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       eyebrow: "10-Second Setup",
       title: "First-launch guide on macOS",
       subtitle:
-        "Because Notch Space is independently distributed (ad-hoc signed), macOS Gatekeeper may ask for confirmation on first launch.",
+        "Because Notch Space is independently distributed outside the App Store, macOS may ask for confirmation on first launch.",
       step1Title: "1. Unzip & drag to Applications",
       step1Desc: "Extract NotchSpace-x.y.z-macOS.zip and move Notch Space.app into your Applications folder.",
       step2Title: "2. Clear Quarantine flag (if Gatekeeper prompts)",
@@ -430,7 +452,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       backHome: "← Back to Home",
     },
     footer: {
-      tagline: "Native macOS Dynamic Island · Built with Swift 6.",
+      tagline: "Your Notch. Your Space.",
       releasesLink: "All Releases",
       apiLink: "Releases JSON API",
     },
