@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Download, GitBranch, Search } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { useLocale } from "@/components/LocaleProvider";
 import { Navbar } from "@/components/Navbar";
@@ -63,27 +63,16 @@ export function ReleasesExplorer({ payload }: { payload: ReleasesPayload }) {
         </Link>
 
         {/* Header */}
-        <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">
-              {t.releases.eyebrow}
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {t.releases.title}
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              {t.releases.subtitle}
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-zinc-400 sm:self-auto">
-            <GitBranch className="h-3.5 w-3.5 text-emerald-400" />
-            <span>
-              {payload.source === "github"
-                ? `${t.releases.sourceGithub} (${payload.repo})`
-                : t.releases.sourceManifest}
-            </span>
-          </div>
+        <div className="mt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">
+            {t.releases.eyebrow}
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {t.releases.title}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            {t.releases.subtitle}
+          </p>
         </div>
 
         {/* Quick Version Picker Bar */}

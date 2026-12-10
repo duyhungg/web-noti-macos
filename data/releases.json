@@ -1,5 +1,38 @@
 [
   {
+    "version": "1.2.0",
+    "tag": "v1.2.0",
+    "name": "Notch Space 1.2.0 — Built-in Vietnamese Telex & Quick Screenshot",
+    "channel": "stable",
+    "releaseDate": "2026-12-10",
+    "minMacOS": "14.0+",
+    "arch": "arm64",
+    "fileName": "NotchSpace-1.2.0-macOS.zip",
+    "fileSizeBytes": 2800394,
+    "sha256": "45cb9825e037b8e74f0218dd68bd13ef5e08e2ee80c738686c98a4f75172c6cb",
+    "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.2.0/NotchSpace-1.2.0-macOS.zip",
+    "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.2.0",
+    "isLatest": true,
+    "summary": {
+      "vi": "Tích hợp bộ gõ Tiếng Việt Telex native (CGEventTap không gạch chân, bật/tắt ⌃Space, tự khôi phục từ tiếng Anh, Smart Per-App & fix lỗi trình duyệt) cùng tính năng chụp màn hình nhanh chọn vùng (⌘⇧S) / toàn màn hình (⌘⇧F) tự động Copy để dán ngay bằng ⌘V.",
+      "en": "Adds a built-in native Vietnamese Telex engine (underline-free CGEventTap, ⌃Space toggle, English auto-restore, Smart Per-App language & browser autocomplete fix) plus instant Area (⌘⇧S) and Full Screen (⌘⇧F) screenshots with automatic clipboard copy (⌘V)."
+    },
+    "changelog": {
+      "added": [
+        "Bộ gõ Tiếng Việt Telex tích hợp sẵn (Unicode NFC, không gạch chân), bật/tắt tức thì bằng phím tắt ⌃Space, hiển thị trạng thái VN/EN trực tiếp trên Menu Bar và góc tai thỏ.",
+        "Hỗ trợ đặt dấu kiểu mới/cũ, tự động dời dấu khi gõ tiếp, tự khôi phục từ tiếng Anh (word, browser, push, swift…), Smart Per-App Language (Terminal/Xcode → EN, Zalo/Trình duyệt → VN) và fix lỗi đúp chữ thanh địa chỉ Chrome/Edge/Safari/Spotlight.",
+        "Chụp màn hình nhanh chọn vùng (⌘⇧S) hoặc toàn màn hình (⌘⇧F) tự động Copy ảnh PNG vào Clipboard để dán ngay bằng ⌘V, đồng thời lưu vào File Shelf và ~/Pictures/Notch Space."
+      ],
+      "improved": [
+        "Chạy CGEventTap trên thread ưu tiên cao độc lập (.userInteractive), đồng bộ chuỗi sự kiện gõ lướt và dùng mã phím riêng không xung đột phím 'a' giúp gõ tốc độ cao mượt mà trên Electron/Chromium (Zalo, Chrome, Edge, VS Code).",
+        "Gọn hóa hàng chip trong tab System (loại bỏ chip nhiệt độ pin dễ nhầm với phần trăm pin)."
+      ],
+      "fixed": [
+        "Sửa lỗi mất ký tự khi gõ nhanh các từ có chữ 'a' (như sửa, nào, này) trên các ứng dụng Electron và trình duyệt."
+      ]
+    }
+  },
+  {
     "version": "1.1.0",
     "tag": "v1.1.0",
     "name": "Notch Space 1.1.0 — Thermal & Fan Control (M1–M4)",
@@ -10,9 +43,9 @@
     "fileName": "NotchSpace-1.1.0-macOS.zip",
     "fileSizeBytes": 2685815,
     "sha256": "87ba9ac3b49e85abaf92e7bd8391eafa3c09ef34553d48006c258741e73b98f5",
-    "downloadUrl": "https://github.com/your-username/notch-space/releases/download/v1.1.0/NotchSpace-1.1.0-macOS.zip",
-    "releasePageUrl": "https://github.com/your-username/notch-space/releases/tag/v1.1.0",
-    "isLatest": true,
+    "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.1.0/NotchSpace-1.1.0-macOS.zip",
+    "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.1.0",
+    "isLatest": false,
     "summary": {
       "vi": "Bổ sung giám sát nhiệt độ CPU/GPU & điều khiển tốc độ quạt AppleSMC cho toàn bộ dòng Mac Apple Silicon (M1, M2, M3, M4) kèm 3 lớp bảo vệ nhiệt an toàn, tinh chỉnh tai thỏ vuông góc 90° không viền trắng và thu gọn 2 cánh khi không hover.",
       "en": "Adds real-time CPU/GPU thermal monitoring and AppleSMC Fan Control across Apple Silicon (M1, M2, M3, M4) with 3 hardware safety layers, sharp 90° flush notch corners with zero white border, and slimmer compact wings."
@@ -46,8 +79,8 @@
     "fileName": "NotchSpace-1.0.0-macOS.zip",
     "fileSizeBytes": 2336491,
     "sha256": "84f1a4df373d4eb6dde4440f52007cf6d4c3da6c0a537088e4e0773ca0d72a4f",
-    "downloadUrl": "https://github.com/your-username/notch-space/releases/download/v1.0.0/NotchSpace-1.0.0-macOS.zip",
-    "releasePageUrl": "https://github.com/your-username/notch-space/releases/tag/v1.0.0",
+    "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.0.0/NotchSpace-1.0.0-macOS.zip",
+    "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.0.0",
     "isLatest": false,
     "summary": {
       "vi": "Phiên bản chính thức đầu tiên 100% Native Swift 6: 8 tab tiện ích ngay trên tai thỏ MacBook, HUD 16 vạch chuẩn Apple, Lịch Âm Việt Nam, Live Synced Lyrics, Clipboard History, Quick Notes, Camera Mirror & System Monitor.",

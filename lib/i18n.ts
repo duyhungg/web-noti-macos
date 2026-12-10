@@ -131,7 +131,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleLine1: "Biến Tai Thỏ MacBook thành",
       titleLine2: "Dynamic Island đích thực.",
       subtitle:
-        "Điều khiển nhạc & lời bài hát đồng bộ, HUD âm lượng 16 vạch chuẩn Apple, Nhiệt độ CPU/GPU & Điều khiển Quạt (M1–M4), Lịch Âm Việt Nam, Clipboard, Ghi chú nhanh, Khay File AirDrop & Camera Mirror — tất cả gọn gàng ngay trên Notch.",
+        "Điều khiển nhạc & lời bài hát đồng bộ, Bộ gõ Tiếng Việt Telex không gạch chân (⌃Space), Chụp màn hình tự Copy (⌘⇧S / ⌘⇧F), HUD 16 vạch chuẩn Apple, Nhiệt độ CPU/GPU & Điều khiển Quạt (M1–M4), Lịch Âm Việt Nam, Clipboard & File Shelf — tất cả gọn gàng ngay trên Notch.",
       downloadLatest: "Tải bản mới nhất",
       allVersions: "Chọn phiên bản khác",
       metaPrefix: "macOS",
@@ -173,9 +173,9 @@ export const dictionary: Record<Locale, Dictionary> = {
           desc: "Âm lượng & độ sáng chia 16 vạch sắc nét, phần trăm pin đồng bộ chuẩn macOS Menu Bar, xem pin từng tai AirPods (L/R/Case), báo Caps Lock và chuyển bộ gõ VN ↔ EN.",
         },
         {
-          tag: "Productivity",
-          title: "Clipboard, Notes & File Shelf",
-          desc: "Lưu lịch sử sao chép (tự động loại trừ Password Manager), ghi chú nhanh tự lưu, khay kéo-thả file AirDrop 1-click, tự bắt Screenshot và tiến trình ~/Downloads.",
+          tag: "Productivity & Telex",
+          title: "Bộ gõ Telex, Chụp nhanh ⌘V & Shelf",
+          desc: "Bộ gõ Tiếng Việt Telex native (⌃Space, không gạch chân, Smart Per-App & khôi phục tiếng Anh), chụp màn hình chọn vùng (⌘⇧S) / toàn màn hình (⌘⇧F) tự Copy dán ngay ⌘V, Clipboard History, Quick Notes & File Shelf AirDrop.",
         },
         {
           tag: "Lịch Việt",
@@ -289,7 +289,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleLine1: "Turn your MacBook Notch into",
       titleLine2: "a true Dynamic Island.",
       subtitle:
-        "Music controls with Live Synced Lyrics, Apple-style 16-segment HUDs, CPU/GPU Thermal & Fan Control (M1–M4), Vietnamese Lunar Calendar, Clipboard History, Quick Notes, AirDrop File Shelf & Camera Mirror — all living natively in your notch.",
+        "Music controls with Live Synced Lyrics, underline-free Vietnamese Telex IME (⌃Space), instant auto-copy Screenshots (⌘⇧S / ⌘⇧F), Apple-style 16-segment HUDs, CPU/GPU Thermal & Fan Control (M1–M4), Lunar Calendar, Clipboard & File Shelf — all natively in your notch.",
       downloadLatest: "Download Latest",
       allVersions: "Browse All Versions",
       metaPrefix: "macOS",
@@ -331,9 +331,9 @@ export const dictionary: Record<Locale, Dictionary> = {
           desc: "Crisp 16-segment Volume & Brightness bars, Menu Bar-synced Battery %, AirPods L/R/Case breakdown, Caps Lock & VN/EN input indicator, and active Mic dot.",
         },
         {
-          tag: "Productivity",
-          title: "Clipboard, Notes & File Shelf",
-          desc: "Searchable Clipboard History (excludes password managers), auto-saved Quick Notes, drag-and-drop AirDrop File Shelf, plus automatic Screenshot & ~/Downloads watchers.",
+          tag: "Productivity & Telex",
+          title: "Vietnamese Telex, Quick Shot & Shelf",
+          desc: "Built-in underline-free Vietnamese Telex IME (⌃Space, Smart Per-App & English auto-restore), instant Area (⌘⇧S) & Full Screen (⌘⇧F) auto-copy screenshots (⌘V), Clipboard History, Quick Notes & AirDrop File Shelf.",
         },
         {
           tag: "Calendar",
