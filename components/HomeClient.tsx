@@ -13,6 +13,7 @@ import {
   Download,
   Fan,
   HardDrive,
+  Keyboard,
   Pin,
   Radio,
   ShieldCheck,
@@ -46,10 +47,41 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
   const [constantRpm, setConstantRpm] = useState(3600);
   const [heavyLoad, setHeavyLoad] = useState(false);
   const [pinThermal, setPinThermal] = useState(true);
+  const [imeMode, setImeMode] = useState<"VN" | "EN">("VN");
+  const [activeImeApp, setActiveImeApp] = useState<"Zalo" | "Chrome" | "Terminal" | "VS Code">("Zalo");
+  const [activeTelexSample, setActiveTelexSample] = useState(0);
+
+  const imeApps: { name: "Zalo" | "Chrome" | "Terminal" | "VS Code"; lang: "VN" | "EN" }[] = [
+    { name: "Zalo", lang: "VN" },
+    { name: "Chrome", lang: "VN" },
+    { name: "Terminal", lang: "EN" },
+    { name: "VS Code", lang: "EN" },
+  ];
+
+  const telexSamples = [
+    {
+      label: locale === "vi" ? "Gõ lướt Telex" : "Fast Telex",
+      raw: "tieengs vieetj muowtj maf",
+      output: "tiếng việt mượt mà",
+      note: locale === "vi" ? "Tự động đặt & dời dấu chuẩn, không gạch chân" : "Automatic tone placement, zero underline",
+    },
+    {
+      label: locale === "vi" ? "Thanh địa chỉ" : "Address Bar",
+      raw: "khoong bij ddups chuwx",
+      output: "không bị đúp chữ",
+      note: locale === "vi" ? "Gõ mượt trên Chrome, Edge, Safari & Spotlight" : "Clean input on Chrome, Edge, Safari & Spotlight",
+    },
+    {
+      label: locale === "vi" ? "Từ tiếng Anh" : "English Restore",
+      raw: "browser · word · push",
+      output: "browser · word · push",
+      note: locale === "vi" ? "Tự khôi phục nguyên bản khi gõ từ tiếng Anh" : "Auto-restores English words seamlessly",
+    },
+  ];
 
   const rootRef = useRef<HTMLDivElement>(null);
   const fanRotorRef = useRef<SVGSVGElement>(null);
-  const fanTweenRef = useRef<gsap.core.Tween | null>(null);
+  const fanTweenRef = useRef<gsap.core.Animation | null>(null);
   const latest = payload.latestStable;
 
   const targetRpm =
@@ -261,15 +293,16 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
         ease: "sine.inOut",
       });
 
-      // 6. Continuous GSAP fan rotor spin in Chapter 04
+      // 6. Intermittent GSAP fan rotor cycle in Chapter 04 (spin -> decelerate -> stop -> pause -> repeat)
       if (fanRotorRef.current) {
-        fanTweenRef.current = gsap.to(fanRotorRef.current, {
-          rotation: 360,
-          duration: 1.2,
-          repeat: -1,
-          ease: "none",
-          transformOrigin: "50% 50%",
-        });
+        fanTweenRef.current = gsap
+          .timeline({ repeat: -1, repeatDelay: 0.9, repeatRefresh: true })
+          .to(fanRotorRef.current, {
+            rotation: "+=1080",
+            duration: 2.4,
+            ease: "power2.inOut",
+            transformOrigin: "50% 50%",
+          });
       }
     }, rootRef);
 
@@ -1046,6 +1079,199 @@ export function HomeClient({ payload }: { payload: ReleasesPayload }) {
                     <span className="text-[#30D158]">{t.fanControl.specSafety}</span>
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* CHAPTER 05: Built-in Vietnamese Telex Keyboard */}
+          <div
+            id="vietnamese-ime"
+            data-chapter
+            className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+          >
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+              {/* Editorial Copy (Left on desktop) */}
+              <div className="space-y-5 lg:col-span-5">
+                <p
+                  data-chapter-text
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500"
+                >
+                  {t.vietnameseIme.eyebrow}
+                </p>
+                <h2
+                  data-chapter-text
+                  className="text-3xl font-semibold tracking-[-0.035em] text-[#f5f5f7] sm:text-4xl sm:leading-[1.08]"
+                >
+                  {t.vietnameseIme.title}
+                </h2>
+                <p
+                  data-chapter-text
+                  className="text-[15px] leading-relaxed text-[#8e8e93]"
+                >
+                  {t.vietnameseIme.desc}
+                </p>
+                <ul
+                  data-chapter-text
+                  className="space-y-2 border-t border-white/[0.08] pt-5 font-mono text-xs text-zinc-400"
+                >
+                  <li className="flex items-center justify-between">
+                    <span>{t.vietnameseIme.specShortcutLabel}</span>
+                    <span className="text-[#f5f5f7]">{t.vietnameseIme.specShortcutVal}</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>{t.vietnameseIme.specSmartAppLabel}</span>
+                    <span className="text-[#f5f5f7]">{t.vietnameseIme.specSmartAppVal}</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>{t.vietnameseIme.specFixLabel}</span>
+                    <span className="text-[#30D158]">{t.vietnameseIme.specFixVal}</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Interactive Vietnamese Telex Console (Right on desktop) */}
+              <div data-chapter-visual className="lg:col-span-7">
+                <Tilt3DCard maxTilt={5} glareOpacity={0.14} className="rounded-2xl">
+                  <div className="hardware-grid rounded-2xl border border-white/[0.1] bg-[#08080a] p-6 sm:p-8">
+                    {/* Console Header + Live ⌃Space Toggle */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-[11px]">
+                      <span className="text-zinc-500">{t.vietnameseIme.consoleTitle}</span>
+                      <button
+                        type="button"
+                        onClick={() => setImeMode((m) => (m === "VN" ? "EN" : "VN"))}
+                        className="inline-flex items-center gap-2 rounded-md border border-white/[0.16] bg-black px-2.5 py-1 text-[11px] text-[#f5f5f7] transition-colors hover:border-white/30 cursor-pointer"
+                      >
+                        <Keyboard className="h-3.5 w-3.5 text-[#38BDF8]" />
+                        <span className="text-zinc-400">⌃Space</span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                            imeMode === "VN"
+                              ? "bg-[#30D158]/20 text-[#30D158]"
+                              : "bg-white/10 text-zinc-200"
+                          }`}
+                        >
+                          {imeMode === "VN" ? "VN · Telex" : "EN · ABC"}
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Smart Per-App Language Preview */}
+                    <div className="mt-5 rounded-xl border border-white/[0.08] bg-black p-4">
+                      <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                        <span>{t.vietnameseIme.smartAppTitle}</span>
+                        <span className="text-[#f5f5f7]">
+                          {activeImeApp} →{" "}
+                          <span className={imeMode === "VN" ? "text-[#30D158]" : "text-[#38BDF8]"}>
+                            {imeMode}
+                          </span>
+                        </span>
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {imeApps.map((app) => {
+                          const active = activeImeApp === app.name;
+                          return (
+                            <button
+                              key={app.name}
+                              type="button"
+                              onClick={() => {
+                                setActiveImeApp(app.name);
+                                setImeMode(app.lang);
+                              }}
+                              className={`flex items-center justify-between rounded-lg border px-3 py-2 font-mono text-[11px] transition-colors cursor-pointer ${
+                                active
+                                  ? "border-white/30 bg-[#f5f5f7] font-semibold text-black"
+                                  : "border-white/[0.08] bg-[#0c0c0f] text-zinc-300 hover:border-white/20 hover:text-white"
+                              }`}
+                            >
+                              <span>{app.name}</span>
+                              <span
+                                className={`text-[10px] ${
+                                  active
+                                    ? "text-zinc-700"
+                                    : app.lang === "VN"
+                                      ? "text-[#30D158]"
+                                      : "text-zinc-500"
+                                }`}
+                              >
+                                {app.lang}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Interactive Telex Keystroke -> Clean Output Demo */}
+                    <div className="mt-4 rounded-xl border border-white/[0.08] bg-black p-4">
+                      <p className="font-mono text-[10px] text-zinc-500">
+                        {t.vietnameseIme.sampleTitle}
+                      </p>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {telexSamples.map((sample, idx) => (
+                          <button
+                            key={sample.label}
+                            type="button"
+                            onClick={() => {
+                              setActiveTelexSample(idx);
+                              setImeMode("VN");
+                            }}
+                            className={`rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                              activeTelexSample === idx
+                                ? "bg-[#f5f5f7] font-semibold text-black"
+                                : "border border-white/[0.08] text-zinc-400 hover:text-white"
+                            }`}
+                          >
+                            {sample.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-lg border border-white/[0.07] bg-[#0c0c0f] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                            {t.vietnameseIme.rawLabel}
+                          </span>
+                          <p className="mt-1.5 font-mono text-xs text-zinc-300">
+                            {telexSamples[activeTelexSample].raw}
+                          </p>
+                        </div>
+
+                        <div className="rounded-lg border border-[#30D158]/25 bg-[#0c0c0f] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#30D158]">
+                            {t.vietnameseIme.resultLabel}
+                          </span>
+                          <p className="mt-1.5 text-sm font-semibold text-[#f5f5f7]">
+                            {imeMode === "VN"
+                              ? telexSamples[activeTelexSample].output
+                              : telexSamples[activeTelexSample].raw}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="mt-2.5 font-mono text-[11px] text-zinc-500">
+                        {telexSamples[activeTelexSample].note}
+                      </p>
+                    </div>
+
+                    {/* 3 Highlights Strip */}
+                    <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {[
+                        t.vietnameseIme.badge1,
+                        t.vietnameseIme.badge2,
+                        t.vietnameseIme.badge3,
+                      ].map((badge) => (
+                        <div
+                          key={badge}
+                          className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-black px-3 py-2 font-mono text-[11px] text-zinc-300"
+                        >
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[#30D158]" />
+                          <span className="truncate">{badge}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Tilt3DCard>
               </div>
             </div>
           </div>

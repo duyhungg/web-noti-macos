@@ -10,155 +10,270 @@ interface PointerScrollState {
   scrollProgress: number;
 }
 
-function KineticWaveField({ stateRef }: { stateRef: React.RefObject<PointerScrollState> }) {
-  const rigRef = useRef<THREE.Group>(null);
-  const ring1Ref = useRef<THREE.Mesh>(null);
-  const ring2Ref = useRef<THREE.Mesh>(null);
-  const pillRef = useRef<THREE.Mesh>(null);
+function NotchSpaceScene({ stateRef }: { stateRef: React.RefObject<PointerScrollState> }) {
+  const waveGroupRef = useRef<THREE.Group>(null);
+  const ringARef = useRef<THREE.Mesh>(null);
+  const ringBRef = useRef<THREE.Mesh>(null);
+  const satARef = useRef<THREE.Mesh>(null);
+  const satBRef = useRef<THREE.Mesh>(null);
+  const cursorLightRef = useRef<THREE.PointLight>(null);
+  const starsRef = useRef<THREE.Points>(null);
 
-  const { planeGeo, baseZ } = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(24, 15, 56, 34);
+  // Reusable color helpers (zero GC pressure inside useFrame)
+  const colorLow = useMemo(() => new THREE.Color("#0f172a"), []);
+  const colorMid = useMemo(() => new THREE.Color("#38bdf8"), []);
+  const colorHigh = useMemo(() => new THREE.Color("#30d158"), []);
+  const colorWarm = useMemo(() => new THREE.Color("#ff9f0a"), []);
+  const tempColor = useMemo(() => new THREE.Color(), []);
+  const dynamicPeak = useMemo(() => new THREE.Color(), []);
+
+  // 1. Dynamic vertex-colored acoustic wave terrain
+  const { waveGeo, baseZ } = useMemo(() => {
+    const geo = new THREE.PlaneGeometry(28, 16, 64, 36);
     const pos = geo.attributes.position as THREE.BufferAttribute;
-    const initialZ = new Float32Array(pos.count);
-    for (let i = 0; i < pos.count; i++) {
+    const count = pos.count;
+    const initialZ = new Float32Array(count);
+    const colors = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
       initialZ[i] = pos.getZ(i);
+      colors[i * 3] = 0.2;
+      colors[i * 3 + 1] = 0.5;
+      colors[i * 3 + 2] = 0.7;
     }
-    return { planeGeo: geo, baseZ: initialZ };
+
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return { waveGeo: geo, baseZ: initialZ };
   }, []);
 
-  const { starGeo } = useMemo(() => {
-    const count = 220;
+  // 2. Deep-space starfield particles with per-vertex colors
+  const starGeo = useMemo(() => {
+    const count = 340;
     const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const palette = [
+      new THREE.Color("#e4e4e7"),
+      new THREE.Color("#64d2ff"),
+      new THREE.Color("#30d158"),
+      new THREE.Color("#a5b4fc"),
+    ];
+
     for (let i = 0; i < count; i++) {
-      // Deterministic pseudo-random distribution for clean hydration/reproducibility
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 43758.5453;
       const s3 = Math.sin(i * 37.719) * 43758.5453;
       const r1 = s1 - Math.floor(s1);
       const r2 = s2 - Math.floor(s2);
       const r3 = s3 - Math.floor(s3);
-      positions[i * 3] = (r1 - 0.5) * 22;
-      positions[i * 3 + 1] = (r2 - 0.5) * 14;
-      positions[i * 3 + 2] = -2 - r3 * 9;
+
+      positions[i * 3] = (r1 - 0.5) * 26;
+      positions[i * 3 + 1] = (r2 - 0.5) * 18;
+      positions[i * 3 + 2] = -1.5 - r3 * 11;
+
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
     }
+
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    return { starGeo: geo };
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return geo;
   }, []);
 
   useEffect(() => {
     return () => {
-      planeGeo.dispose();
+      waveGeo.dispose();
       starGeo.dispose();
     };
-  }, [planeGeo, starGeo]);
+  }, [waveGeo, starGeo]);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     const { pointerX, pointerY, scrollProgress } = stateRef.current;
+    const damp = 1 - Math.exp(-3.4 * delta);
 
-    // 1. Undulate precision wave mesh
-    const pos = planeGeo.attributes.position as THREE.BufferAttribute;
+    // Subtle palette shift as user scrolls toward Thermal/Fan section
+    const warmMix = Math.max(0, Math.sin(scrollProgress * Math.PI) * 0.45);
+    dynamicPeak.copy(colorHigh).lerp(colorWarm, warmMix);
+
+    // 1. Update wave vertices + vertex colors + subtle cursor ripple
+    const pos = waveGeo.attributes.position as THREE.BufferAttribute;
+    const col = waveGeo.attributes.color as THREE.BufferAttribute;
+    const cursorWorldX = pointerX * 8;
+    const cursorWorldY = -pointerY * 4.5;
+
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const y = pos.getY(i);
-      const wave1 = Math.sin(x * 0.42 + t * 0.48) * 0.36;
-      const wave2 = Math.cos(y * 0.55 - t * 0.34) * 0.28;
-      const ripple = Math.sin((x + y) * 0.28 + t * 0.25) * 0.16;
-      pos.setZ(i, baseZ[i] + wave1 + wave2 + ripple);
+
+      const w1 = Math.sin(x * 0.42 + t * 0.72) * 0.46;
+      const w2 = Math.cos(y * 0.56 - t * 0.52) * 0.34;
+      const w3 = Math.sin((x - y) * 0.3 + t * 0.4) * 0.22;
+
+      // Soft radial lift near cursor
+      const dx = x - cursorWorldX;
+      const dy = y - cursorWorldY;
+      const distSq = dx * dx + dy * dy;
+      const pointerBoost = Math.exp(-distSq * 0.08) * 0.65;
+
+      const height = w1 + w2 + w3 + pointerBoost;
+      pos.setZ(i, baseZ[i] + height);
+
+      // Map normalized height [-1, 1.5] -> obsidian -> cyan -> emerald/amber
+      const norm = THREE.MathUtils.clamp((height + 0.95) / 2.2, 0, 1);
+      if (norm < 0.55) {
+        tempColor.copy(colorLow).lerp(colorMid, norm / 0.55);
+      } else {
+        tempColor.copy(colorMid).lerp(dynamicPeak, (norm - 0.55) / 0.45);
+      }
+      col.setXYZ(i, tempColor.r, tempColor.g, tempColor.b);
     }
     pos.needsUpdate = true;
+    col.needsUpdate = true;
 
-    // 2. Smooth pointer parallax + scroll depth drift
-    if (rigRef.current) {
-      const targetRotX = -0.58 + pointerY * 0.08 - scrollProgress * 0.22;
-      const targetRotY = pointerX * 0.12 + scrollProgress * 0.18;
-      const targetY = -1.6 + scrollProgress * 2.1;
-      const targetZ = -2.2 - scrollProgress * 1.4;
+    // 2. Smoothly steer camera with pointer + scroll journey
+    const targetCamX = pointerX * 0.55 + Math.sin(scrollProgress * Math.PI * 1.5) * 0.85;
+    const targetCamY = 0.25 - pointerY * 0.38 - scrollProgress * 0.75;
+    const targetCamZ = 5.4 - scrollProgress * 1.15;
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, damp);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, damp);
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, damp);
+    state.camera.lookAt(0, -0.25 - scrollProgress * 0.35, -3.5);
 
-      const damp = 1 - Math.exp(-3.2 * delta);
-      rigRef.current.rotation.x = THREE.MathUtils.lerp(rigRef.current.rotation.x, targetRotX, damp);
-      rigRef.current.rotation.y = THREE.MathUtils.lerp(rigRef.current.rotation.y, targetRotY, damp);
-      rigRef.current.position.y = THREE.MathUtils.lerp(rigRef.current.position.y, targetY, damp);
-      rigRef.current.position.z = THREE.MathUtils.lerp(rigRef.current.position.z, targetZ, damp);
+    // 3. Cursor-tracking 3D light
+    if (cursorLightRef.current) {
+      cursorLightRef.current.position.x = THREE.MathUtils.lerp(
+        cursorLightRef.current.position.x,
+        pointerX * 6.5,
+        damp * 1.4
+      );
+      cursorLightRef.current.position.y = THREE.MathUtils.lerp(
+        cursorLightRef.current.position.y,
+        -pointerY * 3.8,
+        damp * 1.4
+      );
     }
 
-    // 3. Subtle architectural rings & abstract notch capsule drift
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z = t * 0.06;
-      ring1Ref.current.rotation.x = 0.45 + Math.sin(t * 0.22) * 0.08 + pointerY * 0.15;
+    // 4. Wave rig gentle tilt on scroll
+    if (waveGroupRef.current) {
+      waveGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+        waveGroupRef.current.rotation.x,
+        -0.66 - scrollProgress * 0.24,
+        damp
+      );
+      waveGroupRef.current.rotation.z = THREE.MathUtils.lerp(
+        waveGroupRef.current.rotation.z,
+        pointerX * 0.08 + scrollProgress * 0.14,
+        damp
+      );
+      waveGroupRef.current.position.y = THREE.MathUtils.lerp(
+        waveGroupRef.current.position.y,
+        -2.05 + scrollProgress * 1.45,
+        damp
+      );
     }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.z = -t * 0.045;
-      ring2Ref.current.rotation.y = -0.35 + Math.cos(t * 0.18) * 0.1 + pointerX * 0.18;
+
+    // 5. Gyroscopic orbital rings & glowing signal satellites
+    if (ringARef.current) {
+      ringARef.current.rotation.z = t * 0.16;
+      ringARef.current.rotation.x = 0.55 + Math.sin(t * 0.35) * 0.12 + pointerY * 0.18;
     }
-    if (pillRef.current) {
-      pillRef.current.rotation.y = Math.sin(t * 0.28) * 0.25 + pointerX * 0.3;
-      pillRef.current.rotation.x = Math.cos(t * 0.2) * 0.1 + pointerY * 0.15;
-      pillRef.current.position.y = 1.65 + Math.sin(t * 0.5) * 0.14 - scrollProgress * 1.6;
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z = -t * 0.12;
+      ringBRef.current.rotation.y = -0.45 + Math.cos(t * 0.28) * 0.15 + pointerX * 0.22;
+    }
+    if (satARef.current) {
+      const a = t * 0.7;
+      satARef.current.position.set(
+        2.6 + Math.cos(a) * 3.3,
+        0.7 + Math.sin(a) * 2.3,
+        -6.2 + Math.sin(a) * 1.4
+      );
+    }
+    if (satBRef.current) {
+      const b = -t * 0.55 + 1.2;
+      satBRef.current.position.set(
+        -2.8 + Math.cos(b) * 3.9,
+        -0.5 + Math.sin(b) * 2.6,
+        -7.2 + Math.cos(b) * 1.5
+      );
+    }
+
+    // 6. Slow starfield drift
+    if (starsRef.current) {
+      starsRef.current.rotation.y = t * 0.018 + pointerX * 0.04;
+      starsRef.current.rotation.x = scrollProgress * 0.12;
     }
   });
 
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <pointLight position={[-6, 4, 4]} intensity={1.8} color="#64D2FF" distance={22} />
-      <pointLight position={[6, -2, 3]} intensity={1.5} color="#30D158" distance={20} />
-      <directionalLight position={[0, 6, 6]} intensity={0.75} color="#f5f5f7" />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[0, 7, 5]} intensity={1.1} color="#f5f5f7" />
+      <pointLight position={[-6, 3.5, 2]} intensity={3.2} color="#38BDF8" distance={24} />
+      <pointLight position={[6, -1.5, 2]} intensity={2.8} color="#30D158" distance={22} />
 
-      {/* Precision Kinetic Wave Grid (Wireframe + Micro-Points) */}
-      <group ref={rigRef} position={[0, -1.6, -2.2]} rotation={[-0.58, 0, 0]}>
-        <mesh geometry={planeGeo}>
+      {/* Interactive Pointer-Tracking 3D Light */}
+      <pointLight
+        ref={cursorLightRef}
+        position={[0, 0, 2.5]}
+        intensity={4.2}
+        color="#64D2FF"
+        distance={14}
+      />
+
+      {/* 1. Dynamic Vertex-Colored 3D Acoustic Wave Horizon */}
+      <group ref={waveGroupRef} position={[0, -2.05, -2.4]} rotation={[-0.66, 0, 0]}>
+        <mesh geometry={waveGeo}>
           <meshBasicMaterial
-            color="#d4d4d8"
+            vertexColors
             wireframe
             transparent
-            opacity={0.075}
+            opacity={0.22}
             depthWrite={false}
           />
         </mesh>
-        <points geometry={planeGeo}>
+        <points geometry={waveGeo}>
           <pointsMaterial
-            color="#30D158"
-            size={0.032}
+            vertexColors
+            size={0.048}
             sizeAttenuation
             transparent
-            opacity={0.34}
+            opacity={0.72}
             depthWrite={false}
           />
         </points>
       </group>
 
-      {/* Distant Architectural Orbital Rings */}
-      <mesh ref={ring1Ref} position={[2.8, 0.9, -6.5]}>
-        <torusGeometry args={[3.4, 0.008, 12, 120]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.11} depthWrite={false} />
+      {/* 2. Gyroscopic Orbital Rings & Signal Satellites */}
+      <mesh ref={ringARef} position={[2.6, 0.7, -6.2]}>
+        <torusGeometry args={[3.3, 0.012, 12, 128]} />
+        <meshBasicMaterial color="#38BDF8" transparent opacity={0.22} depthWrite={false} />
       </mesh>
-      <mesh ref={ring2Ref} position={[-3.2, -0.6, -7.8]}>
-        <torusGeometry args={[4.2, 0.007, 12, 120]} />
-        <meshBasicMaterial color="#64D2FF" transparent opacity={0.12} depthWrite={false} />
-      </mesh>
-
-      {/* Subtle Abstract Floating Notch Capsule Silhouette */}
-      <mesh ref={pillRef} position={[0, 1.65, -4.8]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.38, 1.9, 12, 24]} />
-        <meshStandardMaterial
-          color="#0f1014"
-          metalness={0.88}
-          roughness={0.22}
-          transparent
-          opacity={0.55}
-        />
+      <mesh ref={satARef} position={[5.9, 0.7, -6.2]}>
+        <sphereGeometry args={[0.065, 14, 14]} />
+        <meshBasicMaterial color="#38BDF8" />
       </mesh>
 
-      {/* Deep Space Ambient Micro-Particles */}
-      <points geometry={starGeo}>
+      <mesh ref={ringBRef} position={[-2.8, -0.5, -7.2]}>
+        <torusGeometry args={[3.9, 0.01, 12, 128]} />
+        <meshBasicMaterial color="#30D158" transparent opacity={0.2} depthWrite={false} />
+      </mesh>
+      <mesh ref={satBRef} position={[-6.7, -0.5, -7.2]}>
+        <sphereGeometry args={[0.065, 14, 14]} />
+        <meshBasicMaterial color="#30D158" />
+      </mesh>
+
+      {/* 3. Deep Space Multi-Tint Micro-Particles */}
+      <points ref={starsRef} geometry={starGeo}>
         <pointsMaterial
-          color="#a1a1aa"
-          size={0.028}
+          vertexColors
+          size={0.04}
           sizeAttenuation
           transparent
-          opacity={0.32}
+          opacity={0.55}
           depthWrite={false}
         />
       </points>
@@ -213,14 +328,14 @@ export function Ambient3DBackground() {
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0.2, 5.2], fov: 46 }}
+        camera={{ position: [0, 0.25, 5.4], fov: 46 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
-        <KineticWaveField stateRef={stateRef} />
+        <NotchSpaceScene stateRef={stateRef} />
       </Canvas>
 
-      {/* Soft edge vignette to preserve crisp typography contrast */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_15%,rgba(0,0,0,0.72)_88%)]" />
+      {/* Balanced edge vignette so foreground text stays razor-sharp */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.72)_92%)]" />
     </div>
   );
 }

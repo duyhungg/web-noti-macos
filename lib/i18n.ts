@@ -82,6 +82,25 @@ export interface Dictionary {
       curve: { label: string; note: string };
     };
   };
+  vietnameseIme: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    specShortcutLabel: string;
+    specShortcutVal: string;
+    specSmartAppLabel: string;
+    specSmartAppVal: string;
+    specFixLabel: string;
+    specFixVal: string;
+    consoleTitle: string;
+    smartAppTitle: string;
+    sampleTitle: string;
+    rawLabel: string;
+    resultLabel: string;
+    badge1: string;
+    badge2: string;
+    badge3: string;
+  };
   install: {
     eyebrow: string;
     title: string;
@@ -248,6 +267,25 @@ export const dictionary: Record<Locale, Dictionary> = {
         },
       },
     },
+    vietnameseIme: {
+      eyebrow: "05 / BỘ GÕ TIẾNG VIỆT",
+      title: "Gõ tiếng Việt mượt mà, không gạch chân.",
+      desc: "Tích hợp sẵn bộ gõ Telex ngay trong Notch Space — không cần cài thêm app ngoài. Chuyển nhanh VN ↔ EN bằng ⌃Space, tự nhớ ngôn ngữ theo từng ứng dụng, tự khôi phục từ tiếng Anh và không bị đúp chữ trên thanh địa chỉ Chrome, Edge hay Safari.",
+      specShortcutLabel: "Chuyển nhanh VN ↔ EN",
+      specShortcutVal: "⌃Space · Hiện trên Notch",
+      specSmartAppLabel: "Tự nhớ theo ứng dụng",
+      specSmartAppVal: "Zalo → VN · Terminal → EN",
+      specFixLabel: "Gõ mượt mọi nơi",
+      specFixVal: "Không gạch chân · Không đúp chữ",
+      consoleTitle: "VIETNAMESE TELEX // LIVE PREVIEW",
+      smartAppTitle: "Chọn app để xem tự động đổi VN / EN:",
+      sampleTitle: "Gõ lướt tốc độ cao — tự động xử lý dấu & từ tiếng Anh:",
+      rawLabel: "Phím bấm Telex",
+      resultLabel: "Hiển thị tức thì (không gạch chân)",
+      badge1: "Không gạch chân",
+      badge2: "Tự giữ từ tiếng Anh",
+      badge3: "Fix đúp chữ trình duyệt",
+    },
     install: {
       eyebrow: "Cài đặt trong 10 giây",
       title: "Hướng dẫn mở app lần đầu trên macOS",
@@ -413,6 +451,25 @@ export const dictionary: Record<Locale, Dictionary> = {
           note: "Dynamically interpolates RPM across a 50°C – 80°C sensor curve.",
         },
       },
+    },
+    vietnameseIme: {
+      eyebrow: "05 / VIETNAMESE TYPING",
+      title: "Smooth Vietnamese Telex, zero underline.",
+      desc: "Built-in Vietnamese Telex keyboard right inside Notch Space — no extra input app needed. Toggle VN ↔ EN instantly with ⌃Space, auto-switch per app, auto-restore English words, and eliminate duplicate characters in Chrome, Edge, Safari, and Spotlight.",
+      specShortcutLabel: "Instant Toggle",
+      specShortcutVal: "⌃Space · Shown on Notch",
+      specSmartAppLabel: "Smart Per-App",
+      specSmartAppVal: "Zalo → VN · Terminal → EN",
+      specFixLabel: "Browser & App Ready",
+      specFixVal: "No underline · No double letters",
+      consoleTitle: "VIETNAMESE TELEX // LIVE PREVIEW",
+      smartAppTitle: "Click an app to preview automatic VN / EN switching:",
+      sampleTitle: "High-speed typing — smart tone placement & English auto-restore:",
+      rawLabel: "Telex Keystrokes",
+      resultLabel: "Instant Output (underline-free)",
+      badge1: "Underline-free",
+      badge2: "English auto-restore",
+      badge3: "Browser bar fix",
     },
     install: {
       eyebrow: "10-Second Setup",

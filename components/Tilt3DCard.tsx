@@ -73,44 +73,48 @@ export function Tilt3DCard({
     hovered.set(0);
   }, [hovered, mouseX, mouseY]);
 
-  if (!enabled) {
-    return <div className={`relative ${className}`}>{children}</div>;
-  }
-
   return (
-    <div style={{ perspective }} className="relative">
+    <div style={enabled ? { perspective } : undefined} className="relative">
       <motion.div
         ref={cardRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className={`relative will-change-transform ${className}`}
+        onPointerMove={enabled ? handlePointerMove : undefined}
+        onPointerLeave={enabled ? handlePointerLeave : undefined}
+        style={
+          enabled
+            ? {
+                rotateX,
+                rotateY,
+                transformStyle: "preserve-3d",
+              }
+            : undefined
+        }
+        className={`relative ${enabled ? "will-change-transform" : ""} ${className}`}
       >
         {children}
 
-        {/* Specular surface glare tracking pointer */}
-        <motion.div
-          aria-hidden="true"
-          style={{ background: glareBackground }}
-          className="pointer-events-none absolute inset-0 rounded-[inherit] z-20"
-        />
+        {enabled && (
+          <>
+            {/* Specular surface glare tracking pointer */}
+            <motion.div
+              aria-hidden="true"
+              style={{ background: glareBackground }}
+              className="pointer-events-none absolute inset-0 rounded-[inherit] z-20"
+            />
 
-        {/* Subtle rim specular highlight */}
-        <motion.div
-          aria-hidden="true"
-          style={{
-            background: borderGlow,
-            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            maskComposite: "exclude",
-            WebkitMaskComposite: "xor",
-            padding: "1px",
-          }}
-          className="pointer-events-none absolute inset-0 rounded-[inherit] z-20"
-        />
+            {/* Subtle rim specular highlight */}
+            <motion.div
+              aria-hidden="true"
+              style={{
+                background: borderGlow,
+                mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                maskComposite: "exclude",
+                WebkitMaskComposite: "xor",
+                padding: "1px",
+              }}
+              className="pointer-events-none absolute inset-0 rounded-[inherit] z-20"
+            />
+          </>
+        )}
       </motion.div>
     </div>
   );

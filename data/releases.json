@@ -1,5 +1,33 @@
 [
   {
+    "version": "1.2.1",
+    "tag": "v1.2.1",
+    "name": "Notch Space 1.2.1 — Updates & Bug Fixes",
+    "channel": "stable",
+    "releaseDate": "2026-12-10",
+    "minMacOS": "14.0+",
+    "arch": "arm64",
+    "fileName": "NotchSpace-1.2.1-macOS.zip",
+    "fileSizeBytes": 2784668,
+    "sha256": "4292b839222f62032948f409d57943d3ac9309844380bad81366f89304879f93",
+    "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.2.1/NotchSpace-1.2.1-macOS.zip",
+    "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.2.1",
+    "isLatest": true,
+    "summary": {
+      "vi": "Cập nhật và sửa một số lỗi.",
+      "en": "General updates and bug fixes."
+    },
+    "changelog": {
+      "added": [],
+      "improved": [
+        "Cập nhật và tối ưu hiệu năng tổng thể."
+      ],
+      "fixed": [
+        "Sửa một số lỗi và cải thiện độ ổn định."
+      ]
+    }
+  },
+  {
     "version": "1.2.0",
     "tag": "v1.2.0",
     "name": "Notch Space 1.2.0 — Built-in Vietnamese Telex & Quick Screenshot",
@@ -12,7 +40,7 @@
     "sha256": "45cb9825e037b8e74f0218dd68bd13ef5e08e2ee80c738686c98a4f75172c6cb",
     "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.2.0/NotchSpace-1.2.0-macOS.zip",
     "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.2.0",
-    "isLatest": true,
+    "isLatest": false,
     "summary": {
       "vi": "Tích hợp bộ gõ Tiếng Việt Telex native (CGEventTap không gạch chân, bật/tắt ⌃Space, tự khôi phục từ tiếng Anh, Smart Per-App & fix lỗi trình duyệt) cùng tính năng chụp màn hình nhanh chọn vùng (⌘⇧S) / toàn màn hình (⌘⇧F) tự động Copy để dán ngay bằng ⌘V.",
       "en": "Adds a built-in native Vietnamese Telex engine (underline-free CGEventTap, ⌃Space toggle, English auto-restore, Smart Per-App language & browser autocomplete fix) plus instant Area (⌘⇧S) and Full Screen (⌘⇧F) screenshots with automatic clipboard copy (⌘V)."
