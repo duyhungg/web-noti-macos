@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
-  ArrowLeft,
+  ArrowUpRight,
   Check,
   Copy,
+  Download,
   FileDiff,
   FolderGit2,
   GitBranch,
@@ -20,10 +20,13 @@ import { Footer } from "@/components/Footer";
 import { useLocale } from "@/components/LocaleProvider";
 import { Navbar } from "@/components/Navbar";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import type { GitSpaceReleaseInfo } from "@/lib/gitspace-releases";
+import { formatBytes } from "@/lib/releases";
 import type { ReleaseItem } from "@/types/release";
 
 interface GitSpaceClientProps {
   latestNotchRelease: ReleaseItem | null;
+  gitSpaceRelease: GitSpaceReleaseInfo;
 }
 
 interface DemoDiffLine {
@@ -90,9 +93,17 @@ const DEMO_COMMITS = [
 
 const QUARANTINE_CMD = 'xattr -cr "/Applications/Git Space.app"';
 
-export function GitSpaceClient({ latestNotchRelease }: GitSpaceClientProps) {
-  const { t } = useLocale();
+export function GitSpaceClient({
+  latestNotchRelease,
+  gitSpaceRelease,
+}: GitSpaceClientProps) {
+  const { locale, t } = useLocale();
   const gs = t.gitSpace;
+
+  const macDownloadUrl = gitSpaceRelease.macDmg?.downloadUrl ?? gitSpaceRelease.releasePageUrl;
+  const winExeDownloadUrl = gitSpaceRelease.winExe?.downloadUrl ?? gitSpaceRelease.releasePageUrl;
+  const winMsiDownloadUrl = gitSpaceRelease.winMsi?.downloadUrl ?? gitSpaceRelease.releasePageUrl;
+  const versionSuffix = gitSpaceRelease.tag ? ` ${gitSpaceRelease.tag}` : "";
 
   const [previewTab, setPreviewTab] = useState<"working-copy" | "history">("working-copy");
   const [selectedLines, setSelectedLines] = useState<number[]>([2, 3]);
@@ -178,26 +189,52 @@ export function GitSpaceClient({ latestNotchRelease }: GitSpaceClientProps) {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="#platforms"
+                href={macDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#f5f5f7] px-4 text-xs font-semibold text-black transition-colors hover:bg-white sm:text-sm"
               >
-                <Laptop className="h-4 w-4" />
-                <span>{gs.ctaMac}</span>
+                <Download className="h-4 w-4" />
+                <span>
+                  {gs.ctaMac}
+                  {versionSuffix}
+                </span>
               </a>
               <a
-                href="#platforms"
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-[#f5f5f7] transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:text-sm"
+                href={winExeDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-blue-500/40 bg-blue-500/15 px-4 text-xs font-semibold text-blue-100 transition-colors hover:border-blue-400/60 hover:bg-blue-500/25 sm:text-sm"
               >
-                <Monitor className="h-4 w-4 text-blue-400" />
-                <span>{gs.ctaWin}</span>
+                <Download className="h-4 w-4 text-blue-300" />
+                <span>
+                  {gs.ctaWin}
+                  {versionSuffix}
+                </span>
               </a>
-              <Link
-                href="/"
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/[0.08] px-3.5 text-xs font-medium text-[#8e8e93] transition-colors hover:border-white/20 hover:text-[#f5f5f7]"
+              <a
+                href={gitSpaceRelease.releasePageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/[0.1] px-3.5 text-xs font-medium text-[#8e8e93] transition-colors hover:border-white/25 hover:text-[#f5f5f7]"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>{gs.ctaBackNotch}</span>
-              </Link>
+                <span>GitHub Releases</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-500">
+              <span>{gitSpaceRelease.repo}</span>
+              <span>·</span>
+              <span>
+                {gitSpaceRelease.hasPublishedRelease && gitSpaceRelease.tag
+                  ? `${locale === "vi" ? "Bản mới nhất" : "Latest"}: ${gitSpaceRelease.tag}${
+                      gitSpaceRelease.publishedAt ? ` (${gitSpaceRelease.publishedAt})` : ""
+                    }`
+                  : locale === "vi"
+                  ? "Tự động đồng bộ từ GitHub Releases"
+                  : "Auto-synced from GitHub Releases"}
+              </span>
             </div>
           </div>
 
@@ -587,6 +624,23 @@ export function GitSpaceClient({ latestNotchRelease }: GitSpaceClientProps) {
                   {gs.macDesc}
                 </p>
 
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={macDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#f5f5f7] px-3.5 text-xs font-semibold text-black transition-colors hover:bg-white"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === "vi" ? "Tải bản macOS (.dmg)" : "Download macOS (.dmg)"}
+                      {gitSpaceRelease.macDmg
+                        ? ` · ${formatBytes(gitSpaceRelease.macDmg.sizeBytes)}`
+                        : ""}
+                    </span>
+                  </a>
+                </div>
+
                 <div className="mt-4">
                   <div className="mb-1.5 font-mono text-[10.5px] text-zinc-500">
                     {gs.macCmdLabel}
@@ -629,7 +683,38 @@ export function GitSpaceClient({ latestNotchRelease }: GitSpaceClientProps) {
                   {gs.winDesc}
                 </p>
 
-                <div className="mt-5 rounded-lg border border-white/[0.08] bg-black/70 px-3.5 py-3 font-mono text-[11.5px] text-zinc-400">
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={winExeDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === "vi" ? "Tải Windows (.exe)" : "Download Windows (.exe)"}
+                      {gitSpaceRelease.winExe
+                        ? ` · ${formatBytes(gitSpaceRelease.winExe.sizeBytes)}`
+                        : ""}
+                    </span>
+                  </a>
+                  <a
+                    href={winMsiDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 text-xs font-medium text-[#f5f5f7] transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                  >
+                    <Download className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>
+                      {locale === "vi" ? "Tải gói .msi" : "Download .msi"}
+                      {gitSpaceRelease.winMsi
+                        ? ` · ${formatBytes(gitSpaceRelease.winMsi.sizeBytes)}`
+                        : ""}
+                    </span>
+                  </a>
+                </div>
+
+                <div className="mt-4 rounded-lg border border-white/[0.08] bg-black/70 px-3.5 py-3 font-mono text-[11.5px] text-zinc-400">
                   {gs.winNote}
                 </div>
               </div>

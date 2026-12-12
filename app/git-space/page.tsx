@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GitSpaceClient } from "@/components/GitSpaceClient";
+import { getGitSpaceRelease } from "@/lib/gitspace-releases";
 import { getReleases } from "@/lib/releases";
 
 export const revalidate = 300;
@@ -16,6 +17,14 @@ export const metadata: Metadata = {
 };
 
 export default async function GitSpacePage() {
-  const payload = await getReleases();
-  return <GitSpaceClient latestNotchRelease={payload.latestStable} />;
+  const [payload, gitSpaceRelease] = await Promise.all([
+    getReleases(),
+    getGitSpaceRelease(),
+  ]);
+  return (
+    <GitSpaceClient
+      latestNotchRelease={payload.latestStable}
+      gitSpaceRelease={gitSpaceRelease}
+    />
+  );
 }
