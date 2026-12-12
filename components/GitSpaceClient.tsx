@@ -733,22 +733,14 @@ export function GitSpaceClient({
             </h2>
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {gs.roadmapSteps.map((step, idx) => (
+              {gs.roadmapSteps.map((step) => (
                 <div
                   key={step.phase}
                   className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5"
                 >
                   <div className="flex items-center justify-between font-mono text-[11px]">
                     <span className="text-zinc-400">{step.phase}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                        idx === 0
-                          ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                          : idx === 1
-                          ? "border border-blue-500/35 bg-blue-500/10 text-blue-300"
-                          : "border border-white/10 bg-white/[0.04] text-zinc-400"
-                      }`}
-                    >
+                    <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
                       {step.status}
                     </span>
                   </div>
