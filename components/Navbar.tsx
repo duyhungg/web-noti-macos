@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import type { ReleaseItem } from "@/types/release";
@@ -11,6 +12,8 @@ interface NavbarProps {
 
 export function Navbar({ latestRelease }: NavbarProps) {
   const { locale, toggleLocale, t } = useLocale();
+  const pathname = usePathname();
+  const isGitSpace = pathname === "/git-space";
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-black/80 backdrop-blur-xl">
@@ -39,9 +42,26 @@ export function Navbar({ latestRelease }: NavbarProps) {
           <Link href="/#install" className="transition-colors hover:text-[#f5f5f7]">
             {t.nav.install}
           </Link>
+          <Link
+            href="/git-space"
+            className={`inline-flex items-center gap-1.5 transition-colors hover:text-[#f5f5f7] ${
+              isGitSpace ? "font-medium text-[#f5f5f7]" : ""
+            }`}
+          >
+            <span>{t.nav.gitSpace}</span>
+            <span className="rounded-full border border-blue-500/40 bg-blue-500/15 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wide text-blue-300">
+              {t.nav.gitSpaceNew}
+            </span>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/git-space"
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 text-[11.5px] font-medium text-blue-300 transition-colors hover:border-blue-400/50 hover:text-white md:hidden"
+          >
+            <span>{t.nav.gitSpace}</span>
+          </Link>
           <button
             type="button"
             onClick={toggleLocale}

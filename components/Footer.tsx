@@ -19,6 +19,9 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-6 font-mono text-[11px]">
+          <Link href="/git-space" className="transition-colors hover:text-[#f5f5f7]">
+            {t.footer.gitSpaceLink}
+          </Link>
           <Link href="/releases" className="transition-colors hover:text-[#f5f5f7]">
             {t.footer.releasesLink}
           </Link>

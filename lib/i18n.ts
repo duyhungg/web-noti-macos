@@ -17,6 +17,8 @@ export interface Dictionary {
     features: string;
     releases: string;
     install: string;
+    gitSpace: string;
+    gitSpaceNew: string;
     download: string;
   };
   hero: {
@@ -138,8 +140,48 @@ export interface Dictionary {
   };
   footer: {
     tagline: string;
+    gitSpaceLink: string;
     releasesLink: string;
     apiLink: string;
+  };
+  gitSpace: {
+    badge: string;
+    titleLine1: string;
+    titleLine2: string;
+    subtitle: string;
+    ctaMac: string;
+    ctaWin: string;
+    ctaBackNotch: string;
+    simulatorHint: string;
+    tabWorkingCopy: string;
+    tabCommitGraph: string;
+    stagedLabel: string;
+    unstagedLabel: string;
+    stageHunk: string;
+    stageSelected: string;
+    stagedDoneToast: string;
+    resetDemo: string;
+    commitPlaceholder: string;
+    commitBtn: string;
+    specs: readonly { label: string; value: string; note: string }[];
+    featuresEyebrow: string;
+    featuresTitle: string;
+    featuresSubtitle: string;
+    features: readonly FeatureCopy[];
+    platformsEyebrow: string;
+    platformsTitle: string;
+    platformsSubtitle: string;
+    macTitle: string;
+    macBadge: string;
+    macDesc: string;
+    macCmdLabel: string;
+    winTitle: string;
+    winBadge: string;
+    winDesc: string;
+    winNote: string;
+    roadmapEyebrow: string;
+    roadmapTitle: string;
+    roadmapSteps: readonly { phase: string; title: string; status: string; desc: string }[];
   };
 }
 
@@ -157,6 +199,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       features: "Tính năng",
       releases: "Phiên bản",
       install: "Cài đặt",
+      gitSpace: "Git Space",
+      gitSpaceNew: "Mới",
       download: "Tải xuống",
     },
     hero: {
@@ -325,8 +369,108 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     footer: {
       tagline: "Tai thỏ của bạn. Không gian của bạn.",
+      gitSpaceLink: "Git Space",
       releasesLink: "Kho phiên bản",
       apiLink: "Releases JSON API",
+    },
+    gitSpace: {
+      badge: "Sản phẩm mới · Rust + Tauri v2 · macOS & Windows",
+      titleLine1: "Git của bạn.",
+      titleLine2: "Nhanh như chớp.",
+      subtitle:
+        "Phần mềm quản lý Git trực quan lấy cảm hứng từ SourceTree — viết lại hoàn toàn bằng Rust + Web UI cho cả macOS & Windows. Siêu nhẹ (~20MB), tương thích 100% System Git, hỗ trợ Stage từng dòng/Hunk và đồ thị nhánh 60fps.",
+      ctaMac: "macOS Universal (.dmg)",
+      ctaWin: "Windows 64-bit (.exe / .msi)",
+      ctaBackNotch: "Xem Notch Space",
+      simulatorHint: "Bấm chuyển giữa Working Copy & Commit Graph hoặc chọn từng dòng +/- bên dưới để dùng thử",
+      tabWorkingCopy: "Working Copy",
+      tabCommitGraph: "Commit Graph",
+      stagedLabel: "Đã Stage",
+      unstagedLabel: "Chưa Stage",
+      stageHunk: "Stage Hunk",
+      stageSelected: "Stage dòng đã chọn",
+      stagedDoneToast: "Đã áp dụng patch vào Git Index!",
+      resetDemo: "Đặt lại bản thử",
+      commitPlaceholder: "feat(diff): hỗ trợ stage từng dòng mượt mà",
+      commitBtn: "Commit vào main",
+      specs: [
+        { label: "DUNG LƯỢNG BỘ CÀI", value: "~20 MB", note: "Nhẹ hơn 8× so với Electron" },
+        { label: "TỐC ĐỘ KHỞI ĐỘNG", value: "< 0.8s", note: "Rust core + WebView native" },
+        { label: "TƯƠNG THÍCH GIT", value: "100%", note: "Dùng System Git, SSH, GPG & Husky" },
+        { label: "NỀN TẢNG", value: "Mac + Win", note: "1 codebase đồng nhất tính năng" },
+      ],
+      featuresEyebrow: "01 / KIẾN TRÚC CỐT LÕI",
+      featuresTitle: "Khắc phục triệt để nỗi đau của SourceTree.",
+      featuresSubtitle:
+        "Không còn treo UI trên Monorepo lớn, không còn lệch tính năng giữa bản macOS và Windows, và không lỗi vặt với .git/index.lock.",
+      features: [
+        {
+          tag: "Rust + System Git",
+          title: "Kế thừa 100% môi trường Git sẵn có",
+          desc: "Tự động nạp $PATH từ login shell trên macOS và cờ CREATE_NO_WINDOW trên Windows. Chạy chuẩn mọi hook Husky, SSH Agent, 1Password SSH, GPG Signing và Git LFS.",
+        },
+        {
+          tag: "Hunk & Line Staging",
+          title: "Stage chính xác từng Hunk & từng Dòng",
+          desc: "Bộ phân tích Unified Diff viết bằng Rust tự tính lại header patch và áp dụng thẳng vào Index qua git apply --cached --unidiff-zero, kể cả file CRLF trên Windows.",
+        },
+        {
+          tag: "60fps Canvas Graph",
+          title: "Đồ thị nhánh Swimlane siêu mượt",
+          desc: "Thuật toán phân làn topo-order ở tầng Rust kết hợp vẽ đường cong Bezier trên HTML5 Canvas HiDPI giúp cuộn hàng chục nghìn commit vẫn mượt ở 60fps.",
+        },
+        {
+          tag: "Per-Repo Queue",
+          title: "Chống xung đột .git/index.lock",
+          desc: "Hàng đợi Mutex độc lập theo từng repository cùng cờ GIT_OPTIONAL_LOCKS=0 cho lệnh đọc đảm bảo thao tác người dùng không bao giờ va chạm với auto-refresh.",
+        },
+        {
+          tag: "Debounced Watcher",
+          title: "Lọc nhiễu File Storm thông minh",
+          desc: "Tự động bỏ qua node_modules, target, .git/objects và gom nhóm hàng nghìn sự kiện thay đổi khi cài gói hay build code thành 1 lần cập nhật duy nhất.",
+        },
+        {
+          tag: "macOS & Windows",
+          title: "Một trải nghiệm nhất quán trên 2 OS",
+          desc: "Build Universal Binary cho Mac (Apple Silicon + Intel) và bộ cài NSIS/MSI cho Windows 10/11 với phím tắt chuẩn từng hệ điều hành.",
+        },
+      ],
+      platformsEyebrow: "02 / ĐA NỀN TẢNG & CÀI ĐẶT",
+      platformsTitle: "Sẵn sàng cho cả macOS và Windows.",
+      platformsSubtitle:
+        "Đóng gói tự động qua GitHub Actions cho mọi phiên bản — chỉ cần máy bạn đã cài sẵn Git.",
+      macTitle: "macOS (Apple Silicon & Intel)",
+      macBadge: "Universal .dmg · macOS 11+",
+      macDesc:
+        "Kéo Git Space.app vào thư mục Applications. Nếu macOS Gatekeeper hỏi xác nhận ở bản thử nghiệm chưa ký notarization, chạy 1 lệnh bên dưới:",
+      macCmdLabel: "Gỡ cờ Quarantine trên macOS:",
+      winTitle: "Windows 10 / 11 (64-bit)",
+      winBadge: "NSIS .exe & .msi · WebView2",
+      winDesc:
+        "Tải file setup.exe hoặc .msi và cài đặt trong 5 giây. Ứng dụng tự động nhận diện Git for Windows và chạy hoàn toàn ẩn không nháy cửa sổ cmd.exe.",
+      winNote: "Yêu cầu: Git for Windows (git >= 2.30) & Edge WebView2 (có sẵn trên Win 10/11).",
+      roadmapEyebrow: "03 / LỘ TRÌNH PHÁT TRIỂN",
+      roadmapTitle: "Từ nền móng Rust đến Git Client hoàn chỉnh.",
+      roadmapSteps: [
+        {
+          phase: "Phase 0 – 1",
+          title: "Core Git Engine & Working Copy",
+          status: "Đang hoàn thiện",
+          desc: "System Git discovery, Per-Repo Queue, Debounced Watcher, đa tab repo, Stage/Unstage theo File, Hunk và từng Dòng, Commit & Amend.",
+        },
+        {
+          phase: "Phase 2 – 3",
+          title: "Commit Graph, Branches & Remote",
+          status: "Tiếp theo",
+          desc: "Đồ thị nhánh phân trang cho repo lớn, tìm kiếm lịch sử file, quản lý Stash, Fetch/Pull/Push real-time và tích hợp OAuth GitHub/GitLab.",
+        },
+        {
+          phase: "Phase 4 – 5",
+          title: "3-Way Conflict, Interactive Rebase & Auto-Update",
+          status: "Kế hoạch",
+          desc: "Trình giải quyết xung đột 3 chiều trực quan, kéo-thả Squash/Reword/Drop, Git LFS, Submodules, Code Signing và cập nhật tự động.",
+        },
+      ],
     },
   },
   en: {
@@ -342,6 +486,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       features: "Features",
       releases: "Releases",
       install: "Install",
+      gitSpace: "Git Space",
+      gitSpaceNew: "New",
       download: "Download",
     },
     hero: {
@@ -510,8 +656,108 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     footer: {
       tagline: "Your Notch. Your Space.",
+      gitSpaceLink: "Git Space",
       releasesLink: "All Releases",
       apiLink: "Releases JSON API",
+    },
+    gitSpace: {
+      badge: "New Product · Rust + Tauri v2 · macOS & Windows",
+      titleLine1: "Your Git.",
+      titleLine2: "Built for Speed.",
+      subtitle:
+        "A modern, SourceTree-inspired Git GUI Client crafted from the ground up with Rust + Web UI for macOS & Windows. Ultra-lightweight (~20MB), 100% System Git compatible, featuring interactive Hunk/Line staging and a 60fps Canvas Commit Graph.",
+      ctaMac: "macOS Universal (.dmg)",
+      ctaWin: "Windows 64-bit (.exe / .msi)",
+      ctaBackNotch: "Explore Notch Space",
+      simulatorHint: "Switch between Working Copy & Commit Graph or click +/- diff lines below to try it live",
+      tabWorkingCopy: "Working Copy",
+      tabCommitGraph: "Commit Graph",
+      stagedLabel: "Staged",
+      unstagedLabel: "Unstaged",
+      stageHunk: "Stage Hunk",
+      stageSelected: "Stage Selected Lines",
+      stagedDoneToast: "Patch applied cleanly to Git Index!",
+      resetDemo: "Reset Preview",
+      commitPlaceholder: "feat(diff): support interactive line staging",
+      commitBtn: "Commit to main",
+      specs: [
+        { label: "INSTALLER SIZE", value: "~20 MB", note: "8× smaller than Electron clients" },
+        { label: "COLD STARTUP", value: "< 0.8s", note: "Native Rust core + system WebView" },
+        { label: "GIT COMPATIBILITY", value: "100%", note: "Uses System Git, SSH, GPG & Husky" },
+        { label: "PLATFORMS", value: "Mac + Win", note: "Single codebase, feature parity" },
+      ],
+      featuresEyebrow: "01 / CORE ARCHITECTURE",
+      featuresTitle: "Everything you love about SourceTree. None of the lag.",
+      featuresSubtitle:
+        "Engineered to eliminate UI freezes on large monorepos, OS feature drift between macOS & Windows, and .git/index.lock collisions.",
+      features: [
+        {
+          tag: "Rust + System Git",
+          title: "100% Compatible With Your Setup",
+          desc: "Resolves login shell $PATH on macOS and applies CREATE_NO_WINDOW on Windows. Works out of the box with Husky hooks, SSH Agent, 1Password SSH, GPG signing, and Git LFS.",
+        },
+        {
+          tag: "Hunk & Line Staging",
+          title: "Precision Hunk & Line Patching",
+          desc: "A Rust Unified Diff parser dynamically recalculates hunk headers and pipes exact patches into git apply --cached --unidiff-zero across LF and CRLF files.",
+        },
+        {
+          tag: "60fps Canvas Graph",
+          title: "Fluid Swimlane Commit Graph",
+          desc: "Topological lane allocation runs in Rust while a HiDPI HTML5 Canvas renders crisp multi-branch Bezier curves smoothly even across massive histories.",
+        },
+        {
+          tag: "Per-Repo Queue",
+          title: "Zero .git/index.lock Races",
+          desc: "Per-repository Mutex serialization paired with GIT_OPTIONAL_LOCKS=0 for read queries guarantees background refreshes never collide with your actions.",
+        },
+        {
+          tag: "Debounced Watcher",
+          title: "File Storm Protection",
+          desc: "Filters noisy directories (node_modules, target, .git/objects) and coalesces thousands of build or install events into a single clean status refresh.",
+        },
+        {
+          tag: "macOS & Windows",
+          title: "Unified Cross-Platform Experience",
+          desc: "Ships as a macOS Universal Binary (Apple Silicon + Intel) and Windows 10/11 NSIS/MSI installers with native keyboard shortcuts on both systems.",
+        },
+      ],
+      platformsEyebrow: "02 / PLATFORMS & INSTALL",
+      platformsTitle: "Built natively for macOS and Windows.",
+      platformsSubtitle:
+        "Automated GitHub Actions builds produce ready-to-install packages for both platforms — just bring your existing System Git.",
+      macTitle: "macOS (Apple Silicon & Intel)",
+      macBadge: "Universal .dmg · macOS 11+",
+      macDesc:
+        "Drag Git Space.app into Applications. On un-notarized preview builds, clear the Gatekeeper quarantine flag once in Terminal:",
+      macCmdLabel: "Clear Quarantine on macOS:",
+      winTitle: "Windows 10 / 11 (64-bit)",
+      winBadge: "NSIS .exe & .msi · WebView2",
+      winDesc:
+        "Run the setup.exe or .msi installer in seconds. Automatically discovers Git for Windows and executes all Git commands silently with zero console flicker.",
+      winNote: "Requires Git for Windows (git >= 2.30) & Edge WebView2 (preinstalled on Win 10/11).",
+      roadmapEyebrow: "03 / PRODUCT ROADMAP",
+      roadmapTitle: "From Rust core to full-featured Git Client.",
+      roadmapSteps: [
+        {
+          phase: "Phase 0 – 1",
+          title: "Core Git Engine & Working Copy",
+          status: "In Progress",
+          desc: "System Git discovery, Per-Repo Queue, Debounced Watcher, multi-repo tabs, File/Hunk/Line staging, Commit & Amend.",
+        },
+        {
+          phase: "Phase 2 – 3",
+          title: "Commit Graph, Branches & Remotes",
+          status: "Up Next",
+          desc: "Paginated graph for huge repos, File History search, Stash manager, live Fetch/Pull/Push progress, and GitHub/GitLab OAuth.",
+        },
+        {
+          phase: "Phase 4 – 5",
+          title: "3-Way Conflict, Interactive Rebase & Auto-Update",
+          status: "Planned",
+          desc: "Visual 3-way merge resolver, drag-and-drop Squash/Reword/Drop rebase UI, Git LFS, Submodules, Code Signing, and Auto-Updater.",
+        },
+      ],
     },
   },
 };
