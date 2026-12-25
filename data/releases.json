@@ -1,5 +1,46 @@
 [
   {
+    "version": "1.3.0",
+    "tag": "v1.3.0",
+    "name": "Notch Space 1.3.0 — Easier UI & Stability Fixes",
+    "channel": "stable",
+    "releaseDate": "2026-12-24",
+    "minMacOS": "14.0+",
+    "arch": "arm64",
+    "fileName": "NotchSpace-1.3.0-macOS.zip",
+    "fileSizeBytes": 2887983,
+    "sha256": "78ee80a89943be11b17f82d0619731aa05bbe7281b7aaa31b64cb1050fb1fb70",
+    "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.3.0/NotchSpace-1.3.0-macOS.zip",
+    "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.3.0",
+    "isLatest": true,
+    "summary": {
+      "vi": "Giao diện dễ thao tác hơn, sửa lỗi app tự tắt, gõ được tiếng Việt kiểu chat và cải tiến điều khiển quạt.",
+      "en": "An easier-to-use interface, a fix for the app quitting by itself, chat-style Vietnamese typing and improved fan control."
+    },
+    "changelog": {
+      "added": [
+        "Nút ghim giữ bảng luôn mở, kể cả khi rê chuột ra ngoài hoặc bấm chỗ khác.",
+        "Hẹn giờ tùy chọn từ 1 đến 180 phút.",
+        "Gõ Telex kiểu chat: kéo dài chữ cuối (hừmmm, điiii) và âm đầu z, dz (zậy, dzô).",
+        "Menu Bar: mở thẳng từng tab và bật/tắt giữ máy không ngủ."
+      ],
+      "improved": [
+        "Thanh tab hiện đủ tên, vùng bấm lớn hơn, nút sáng lên khi rê chuột.",
+        "Clipboard: bấm bất kỳ đâu trên dòng để copy.",
+        "Nút Clear ở Clipboard, Shelf và Notes hỏi xác nhận trước khi xóa.",
+        "Cửa sổ Settings chia thành từng trang, có giải thích và báo khi thiếu quyền Accessibility.",
+        "Điều khiển quạt: thêm cảm biến của chip M5, kiểm tra quạt đã nhận lệnh hay chưa và báo lỗi rõ ràng hơn. Phần này chưa được thử trên máy M1 và M5."
+      ],
+      "fixed": [
+        "Sửa lỗi app tự tắt khi có file mới trong Downloads hoặc ảnh chụp màn hình mới.",
+        "Sửa lỗi app bị tắt khi nhận link notchspace:// có tham số lặp lại.",
+        "Bấm vào bảng đang mở do rê chuột giờ sẽ giữ bảng mở.",
+        "Sửa lỗi phím tắt ⌥Space chặn các phím tắt khác của app.",
+        "Gõ đúng \"Đắk Lắk\" và \"thuở\"."
+      ]
+    }
+  },
+  {
     "version": "1.2.1",
     "tag": "v1.2.1",
     "name": "Notch Space 1.2.1 — Updates & Bug Fixes",
@@ -12,7 +53,7 @@
     "sha256": "4292b839222f62032948f409d57943d3ac9309844380bad81366f89304879f93",
     "downloadUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/download/v1.2.1/NotchSpace-1.2.1-macOS.zip",
     "releasePageUrl": "https://github.com/duyhungg/macos-notification-dynamic-island/releases/tag/v1.2.1",
-    "isLatest": true,
+    "isLatest": false,
     "summary": {
       "vi": "Cập nhật và sửa một số lỗi.",
       "en": "General updates and bug fixes."
